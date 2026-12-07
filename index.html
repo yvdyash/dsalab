@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f6f8f7" />
+    <title>DSA Lab</title>
+    <link rel="stylesheet" href="./styles/math.css?v=9" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/workspace.css?v=2" />
+    <link rel="stylesheet" href="./styles/playground.css?v=2" />
+    <link rel="stylesheet" href="./styles/responsive.css?v=2" />
+    <link rel="stylesheet" href="./styles/learning.css?v=4" />
+  </head>
+  <body>
+    <header class="top">
+      <button
+        id="openSiteMenu"
+        class="icon-btn drawer-toggle"
+        aria-label="Navigation menu"
+        aria-haspopup="dialog"
+        aria-controls="siteMenu"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+      <a class="brand" href="#home" aria-label="DSA Lab home"
+        ><span class="brand-mark" data-icon="network"></span>DSA Lab</a
+      ><span class="nav-rule"></span>
+      <nav aria-label="Main navigation">
+        <a href="#graphs" id="navGuide">Graphs</a>
+        <a href="#math" id="navMath">Math Concepts</a>
+        <a href="#playground" id="navPlayground">Playground</a>
+      </nav>
+    </header>
+    <dialog id="siteMenu" class="site-drawer" aria-labelledby="siteMenuTitle">
+      <div class="dialog-bar">
+        <h2 id="siteMenuTitle">DSA Lab</h2>
+        <button id="closeSiteMenu" aria-label="Close navigation" autofocus>
+          Close
+        </button>
+      </div>
+      <nav aria-label="Quick navigation">
+        <a href="#home" data-destination="home">Home</a>
+        <details id="graphsMenu" open>
+          <summary>Graphs</summary>
+          <div class="drawer-subnav">
+            <a href="#graphs" data-destination="graphs">Guide</a>
+            <a href="#graphs/visualizer" data-destination="visualizer"
+              >Visualizer</a
+            >
+          </div>
+        </details>
+        <a href="#playground" data-destination="playground">Playground</a>
+        <details id="mathMenu" open>
+          <summary>Math Concepts</summary>
+          <div class="drawer-subnav">
+            <a href="#math" data-destination="math">Overview</a>
+            <div id="mathDrawerTopics"></div>
+          </div>
+        </details>
+        <a href="#about" data-destination="about">About DSA Lab</a>
+      </nav>
+    </dialog>
+    <div class="module-navigation">
+      <nav id="breadcrumb" aria-label="Breadcrumb" hidden></nav>
+      <nav id="graphSubnav" aria-label="Within Graphs" hidden>
+        <a href="#graphs" data-page="graphs">Guide</a>
+        <a href="#graphs/visualizer" data-page="visualizer">Graph Visualizer</a>
+      </nav>
+    </div>
+    <main id="homeView"></main>
+    <main id="mathView" hidden></main>
+    <main id="aboutView" hidden>
+      <section class="learning-intro">
+        <h1>About DSA Lab</h1>
+        <p>
+          DSA Lab helps you see what happens between reading an algorithm and
+          getting the answer. Step through a run, inspect the decision that
+          changed the result, and try the same idea on a contest problem.
+        </p>
+      </section>
+      <section class="learning-section">
+        <h2>Why this project exists</h2>
+        <p>
+          The Graph Visualizer shows why a search visits one vertex before
+          another. Math Concepts lets you explore modular division and derive
+          winning positions in a subtraction game. The Playground lets you edit
+          and run C++, Java, and Python examples in your browser.
+        </p>
+      </section>
+      <section class="learning-section">
+        <h2>Credits</h2>
+        <p>
+          Practice links point to the original problem statements on CSES,
+          LeetCode, and Aizu Online Judge.
+        </p>
+      </section>
+      <div class="math-actions">
+        <a class="learn-action" href="#graphs">Read the Graphs guide</a>
+        <a href="#math">Explore Math Concepts</a>
+        <a href="#playground">Open the Playground</a>
+      </div>
+    </main>
+    <main id="guideView" hidden></main>
+    <main id="graphView" hidden>
+      <div class="title-row">
+        <div>
+          <h1>Graph Visualizer</h1>
+          <p>
+            Step through a reference algorithm on a preset or your own graph.
+          </p>
+        </div>
+      </div>
+      <aside id="practiceContext" class="editorial-practice" hidden></aside>
+      <section class="input-card">
+        <div class="panel-heading">
+          <h2><i data-icon="sliders"></i>Graph input</h2>
+          <div class="row">
+            <select id="preset" aria-label="Graph preset"></select
+            ><button
+              id="collapseInput"
+              class="icon-btn"
+              aria-label="Collapse input"
+              aria-expanded="true"
+            >
+              <i data-icon="up"></i>
+            </button>
+          </div>
+        </div>
+        <div id="inputBody" class="input-grid">
+          <div class="graph-input-editor">
+            <p id="edgeInputHelp">
+              First line: <code>n m</code> (vertices, edges). Then enter
+              <code>m</code> edge rows: <code>u v</code> for unweighted edges or
+              <code>u v w</code> for weighted edges. Choose whether vertex
+              labels start at 0 or 1. Use 1–30 vertices and 0–60 edges.
+            </p>
+            <div class="editor-wrap">
+              <div id="lineNumbers" aria-hidden="true"></div>
+              <textarea
+                id="edgeInput"
+                aria-label="Graph edge list"
+                aria-describedby="edgeInputHelp"
+                spellcheck="false"
+                wrap="off"
+              ></textarea>
+            </div>
+          </div>
+          <div class="input-options">
+            <div class="fields">
+              <label
+                >Direction<select id="direction">
+                  <option value="false">Undirected</option>
+                  <option value="true">Directed</option>
+                </select></label
+              ><label
+                >Weights<select id="weights">
+                  <option value="false">Unweighted</option>
+                  <option value="true">Weighted</option>
+                </select></label
+              ><label
+                >Indexing<select id="base">
+                  <option value="1">1-based</option>
+                  <option value="0">0-based</option>
+                </select></label
+              >
+            </div>
+            <div class="input-bottom">
+              <small id="inputStatus" role="status"></small
+              ><button id="discard" hidden>Discard</button
+              ><button id="apply"><i data-icon="check"></i>Apply input</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="workspace-head">
+        <h2>Visualization</h2>
+        <button id="openCode" class="link-btn">
+          <i data-icon="code"></i>Open Playground
+        </button>
+      </div>
+      <section class="workspace">
+        <div class="toolbar">
+          <div class="algorithm-picker">
+            <label
+              >Algorithm<select
+                id="algorithm"
+                aria-describedby="algorithmSummary"
+              ></select
+            ></label>
+            <button id="editorial" aria-haspopup="dialog">
+              <i data-icon="book"></i>Read editorial
+            </button>
+          </div>
+          <p id="algorithmSummary"></p>
+        </div>
+        <div id="algorithmInputs" role="group" aria-label="Algorithm inputs">
+          <label>Start vertex<select id="source"></select></label>
+          <label>Target vertex (optional)<select id="target"></select></label>
+        </div>
+        <div id="incompatible" hidden class="warning">
+          <span></span
+          ><button id="loadCompatible">Load example and play</button>
+        </div>
+        <div class="workspace-body">
+          <div class="canvas-column">
+            <div class="canvas" id="stage"></div>
+            <div id="playback"></div>
+          </div>
+          <aside class="inspector">
+            <h2><i data-icon="activity"></i>Execution state</h2>
+            <div class="inspector-body">
+              <div class="state-header">
+                <span class="eyebrow">Current action</span
+                ><span class="pill" id="kind"></span>
+              </div>
+              <p id="caption"></p>
+              <div id="working"></div>
+              <div id="details"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <details id="transcript">
+        <summary>Step transcript</summary>
+        <ol></ol>
+      </details>
+    </main>
+    <main id="codeView" hidden></main>
+    <dialog id="article" aria-labelledby="articleTitle">
+      <div class="dialog-bar">
+        <h2 id="articleTitle"></h2>
+        <button data-close="article" aria-label="Close editorial">Close</button>
+      </div>
+      <article id="articleBody"></article>
+    </dialog>
+    <dialog id="replay" aria-labelledby="replayTitle">
+      <div class="dialog-bar">
+        <h2 id="replayTitle">Execution replay</h2>
+        <button data-close="replay">Back to code</button>
+      </div>
+      <div id="replayBody"></div>
+    </dialog>
+    <script type="module" src="./app.js?v=18"></script>
+  </body>
+</html>

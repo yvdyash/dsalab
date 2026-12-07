@@ -1,0 +1,110 @@
+.pg-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+  gap: 14px;
+}
+.pg-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pg-panel header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.pg-panel textarea {
+  width: 100%;
+  padding: 14px;
+  background: #f8faf8;
+  border: 0;
+  resize: vertical;
+  font: 14px/1.55 var(--mono);
+  min-height: 210px;
+}
+.pg-panel #code {
+  height: 48vh;
+  white-space: pre;
+  overflow: auto;
+}
+.pg-panel p,
+.pg-panel pre {
+  padding: 12px 14px;
+}
+.pg-run,
+.pg-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+}
+.pg-tabs {
+  display: none;
+}
+.pg-output {
+  grid-column: 1/-1;
+}
+.pg-output pre {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+}
+.pg-status {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.replay-content {
+  padding: 14px;
+}
+.replay-content p {
+  margin: 10px 0;
+}
+.replay-content .canvas {
+  border-radius: 9px;
+}
+.pg-output .diagnostic {
+  color: #8e3324;
+}
+.challenge-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.challenge-controls input {
+  width: 8em;
+  padding: 7px;
+}
+.pg-panel summary {
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.pg-source-tools {
+  align-items: end;
+}
+.source-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  align-items: start;
+  gap: 20px;
+  padding: 18px;
+}
+.source-library section {
+  display: grid;
+  gap: 7px;
+}
+.source-library button {
+  justify-content: space-between;
+  text-align: left;
+}
+.source-library small {
+  font-family: var(--mono);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

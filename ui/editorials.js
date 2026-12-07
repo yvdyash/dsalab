@@ -1,0 +1,63 @@
+export const notes = {
+  dfs: [
+    "How far can one branch take you?",
+    "Enter the source and inspect neighbors in input order. Follow the first unseen neighbor. When a vertex has no unseen neighbor, backtrack to its parent.",
+    "The active stack is the path from the source. Every reachable vertex eventually appears because each active frame resumes exactly where it stopped.",
+    "O(V + E) time · O(V) extra space",
+    "The first path to 3 can be 1 → 2 → 4 → 3, even though 1 → 3 exists. DFS does not minimize hops.",
+  ],
+  bfs: [
+    "Which vertices are closest in hops?",
+    "Enqueue the source at distance zero. Remove from the front and append unseen neighbors with distance one greater. Mark each neighbor as soon as it enters the queue.",
+    "The queue processes complete distance layers in order. The first discovered path therefore has minimum hop count.",
+    "O(V + E) time · O(V) extra space",
+    "Vertices 2 and 3 both lead to 4. Its first parent stays 2. Delaying the visited mark would let both enqueue it.",
+  ],
+  components: [
+    "Which vertices can reach one another?",
+    "Start a breadth-first search at each unseen vertex, assigning a new group number. Include a vertex with no edges as its own group.",
+    "A search exhausts exactly the vertices reachable from its root. The next unseen root belongs to another component.",
+    "O(V + E) time · O(V) extra space",
+    "The preset contains groups {1,2,3}, {4,5,6} and {7}. A search from 1 alone misses the last two.",
+  ],
+  kahn: [
+    "Which tasks can run after their prerequisites?",
+    "Count incoming edges. Queue all vertices with zero prerequisites. Emit each ready vertex and decrement the counts of its outgoing neighbors.",
+    "Only a vertex whose predecessors have all been emitted is eligible. A nonempty residual graph with no eligible vertex contains a cycle.",
+    "O(V + E) time · O(V) extra space",
+    "In the dependency preset, 5 waits for 3 and 4. Adding 6 → 5 blocks both 5 and 6, and also 7 downstream.",
+  ],
+  dijkstra: [
+    "What is the minimum cost from one source?",
+    "Extract the smallest tentative distance. Skip outdated entries. For each outgoing edge, replace a neighbor’s distance and parent if the new cost is lower.",
+    "Nonnegative weights ensure a later detour cannot improve a vertex once its best entry is extracted.",
+    "O((V + E) log(E + 2)) with a binary heap · O(V + E) extra space",
+    "In the weighted preset, 2 is first discovered at cost 8. The route 1 → 3 → 2 costs 3. Stopping on discovery gives the wrong answer.",
+  ],
+  zeroone: [
+    "How do you find a cheapest route with binary costs?",
+    "Keep a double-ended queue. Push a cheaper route to the front for a zero-weight edge and to the back for a unit-weight edge. Skip stale entries.",
+    "A zero-cost step remains in the current cost layer. A unit-cost step joins the next layer, preserving extraction order by cost.",
+    "O(V + E) time and auxiliary space",
+    "In the binary preset, 1 → 3 → 2 costs zero. Counting edges with ordinary BFS would prefer the one-edge route to 2.",
+  ],
+  kruskal: [
+    "How cheaply can all vertices be connected?",
+    "Sort edges by weight. Accept an edge when its endpoints belong to different groups, then merge the groups. Skip edges inside one group.",
+    "The cheapest edge crossing between two current components is safe to add by the cut property.",
+    "O(V + E log(E + 2)) with union-find · O(V + E) extra space",
+    "In the weighted cycles preset both weight-3 edges close cycles. The accepted tree costs 15. Disconnected input yields a forest.",
+  ],
+  bipartite: [
+    "Can every edge cross between two teams?",
+    "Use a queue to propagate opposite labels along edges, then restart from each uncolored vertex.",
+    "The parity of each path from its component root forces a color. An odd cycle forces the starting vertex to have both colors.",
+    "O(V + E) time · O(V) extra space",
+  ],
+  floyd: [
+    "How cheap is the route between every pair?",
+    "Initialize a distance matrix from the edges. Allow one more intermediate vertex at each step.",
+    "Induct on the allowed intermediate vertices. A shortest path that uses the new pivot can be split into two paths that use only earlier pivots internally.",
+    "O(V³) time · O(V²) extra space",
+  ],
+};

@@ -1,0 +1,332 @@
+.learning-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 86px);
+  padding: clamp(30px, 6vw, 84px) 0;
+}
+.learning-hero h1,
+.learning-intro h1 {
+  font-size: clamp(2.7rem, 7vw, 5.6rem);
+  margin: 0.18em 0;
+  max-width: 10ch;
+}
+.learning-hero p,
+.learning-intro p,
+.learning-section > p {
+  font-size: 1.1rem;
+  max-width: 62ch;
+  line-height: 1.65;
+}
+.learning-hero .canvas {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.learning-hero .graph-svg {
+  height: clamp(210px, 30vw, 360px);
+}
+.learn-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 17px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-weight: 650;
+  text-decoration: none;
+  margin-top: 18px;
+  width: fit-content;
+}
+.learning-section {
+  margin: 24px 0 42px;
+}
+.learning-section > h2,
+.workspace-intro h2 {
+  font-size: 1.65rem;
+  margin-bottom: 10px;
+}
+.topic-grid,
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.learn-card,
+.workspace-intro {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+}
+.learn-card h3 {
+  margin: 0;
+  font-size: 1.13rem;
+}
+.learn-card h3 small {
+  margin-left: 5px;
+  font-size: 0.72rem;
+}
+.learn-card p,
+.workspace-intro p {
+  line-height: 1.55;
+  margin: 8px 0;
+  color: var(--muted);
+}
+.learn-card a,
+.editorial-practice a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.practice-grid .eyebrow {
+  display: block;
+  margin-bottom: 6px;
+}
+.learning-intro {
+  padding: 26px 0 10px;
+}
+.workspace-intro {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 12px 26px;
+}
+.workspace-intro aside {
+  background: #f1f6f1;
+  border-radius: 8px;
+  padding: 14px;
+}
+.workspace-intro pre {
+  margin: 6px 0;
+}
+.workspace-intro .learn-action {
+  margin-top: 0;
+}
+.editorial-practice {
+  border: 1px solid var(--line);
+  background: #f1f6f1;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 20px;
+}
+.editorial-practice h3 {
+  margin-top: 0;
+}
+.distance-table {
+  max-width: 100%;
+  max-height: 270px;
+  overflow: auto;
+  margin-top: 12px;
+}
+.distance-table table {
+  border-collapse: collapse;
+  font: 12px var(--mono);
+  width: max-content;
+  min-width: 100%;
+}
+.distance-table caption {
+  text-align: left;
+  padding: 7px;
+}
+.distance-table th,
+.distance-table td {
+  border: 1px solid var(--line);
+  padding: 5px 7px;
+  text-align: right;
+}
+@media (max-width: 699px) {
+  .learning-hero,
+  .workspace-intro {
+    grid-template-columns: 1fr;
+  }
+  .learning-hero {
+    padding-top: 22px;
+  }
+  .top nav {
+    gap: 9px;
+  }
+  .top nav i {
+    display: none;
+  }
+}
+
+.module-navigation {
+  max-width: 1500px;
+  margin: auto;
+  padding: 0 4vw;
+}
+.module-navigation nav {
+  height: auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.module-navigation #breadcrumb {
+  margin-top: 10px;
+  color: var(--muted);
+}
+.module-navigation nav a {
+  min-height: 44px;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.module-navigation nav [aria-current="page"] {
+  font-weight: 700;
+  color: var(--accent);
+}
+.module-navigation #graphSubnav {
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.module-navigation #graphSubnav a {
+  padding: 0 12px;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.module-navigation #graphSubnav a[aria-current="page"] {
+  border-color: var(--accent);
+}
+.learning-flow {
+  padding-left: 1.4rem;
+  line-height: 1.65;
+}
+@media (max-width: 699px) {
+  .module-navigation {
+    padding: 0 12px;
+  }
+}
+
+.drawer-toggle {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+dialog.site-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(320px, 90vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+.site-drawer[open] {
+  animation: drawer-enter 180ms ease-out;
+}
+@keyframes drawer-enter {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-drawer[open] {
+    animation: none;
+  }
+}
+.site-drawer nav {
+  display: grid;
+  height: auto;
+  gap: 4px;
+  padding: 12px;
+}
+.site-drawer a,
+.site-drawer summary {
+  min-height: 44px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+}
+.site-drawer summary {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.drawer-subnav {
+  margin-left: 16px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+.site-drawer a:hover,
+.site-drawer summary:hover,
+.site-drawer a[aria-current="page"] {
+  background: #e3f2e9;
+  color: var(--accent);
+}
+.site-drawer a[aria-current="page"] {
+  font-weight: 650;
+}
+.graph-input-editor {
+  min-width: 0;
+}
+#edgeInputHelp {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+#practiceContext {
+  margin: 0 0 14px;
+}
+#practiceContext p,
+#practiceContext details {
+  margin: 6px 0;
+}
+.practice-grid details {
+  margin-bottom: 8px;
+}
+@media (max-width: 540px) {
+  #navMath {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .top {
+    gap: 8px;
+  }
+  .top nav {
+    gap: 8px;
+  }
+  .top nav a {
+    font-size: 0.8rem;
+  }
+}
+
+.home-preview {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+}
+.home-preview > h2,
+.home-preview > a {
+  display: block;
+  padding: 12px 16px;
+}
+.home-preview > a {
+  color: var(--accent);
+  font-size: 0.875rem;
+  text-underline-offset: 3px;
+}
+.learning-hero .home-preview .canvas {
+  border: 0;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+}
+.learning-hero .preview-caption {
+  min-height: 3.4em;
+  padding: 4px 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.home-credit {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.home-credit p {
+  margin-top: 6px;
+  color: var(--muted);
+}

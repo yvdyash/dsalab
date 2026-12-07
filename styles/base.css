@@ -1,0 +1,269 @@
+:root {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #182b2b;
+  background: #f5f7f6;
+  font-size: 16px;
+  --accent: #086354;
+  --line: #d9e1dd;
+  --muted: #536861;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+button,
+select {
+  border: 1px solid #cbd6d1;
+  background: white;
+  border-radius: 7px;
+  color: inherit;
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 0.875rem;
+}
+button,
+a,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 550;
+}
+button:hover:not(:disabled),
+select:hover {
+  border-color: #729a8e;
+}
+button:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+select {
+  appearance: none;
+  padding-right: 29px;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23566b64' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
+}
+svg {
+  display: block;
+}
+i,
+button svg,
+.brand-mark svg {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  flex: none;
+}
+i svg {
+  width: 100%;
+  height: 100%;
+}
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 550;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  letter-spacing: -0.055em;
+  line-height: 1.07;
+  font-weight: 670;
+}
+h2 {
+  font-size: 1.05rem;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+h3 {
+  font-size: 1rem;
+}
+.row,
+.title-row,
+.panel-heading,
+.input-bottom,
+.workspace-head,
+.state-header,
+.dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.row {
+  justify-content: flex-start;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 max(4vw, calc((100vw - 1400px) / 2));
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #17382e;
+  text-decoration: none;
+  font-weight: 750;
+  font-size: 1.25rem;
+  letter-spacing: -0.045em;
+}
+.brand-mark {
+  background: #075c4d;
+  color: #deff9c;
+  border-radius: 8px;
+  padding: 6px;
+  display: grid;
+}
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+.nav-rule {
+  height: 22px;
+  width: 1px;
+  background: var(--line);
+}
+nav {
+  display: flex;
+  height: 100%;
+  gap: 22px;
+}
+nav a {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+}
+nav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 650;
+}
+main {
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px 4vw 32px;
+}
+.title-row {
+  margin-bottom: 20px;
+}
+.title-row p {
+  margin-top: 7px;
+  color: var(--muted);
+}
+.icon-btn {
+  padding: 6px;
+  min-width: 32px;
+}
+.link-btn {
+  color: var(--accent);
+  background: transparent;
+  border-color: transparent;
+}
+.pill {
+  font: 600 0.75rem var(--mono);
+  color: #245d4f;
+  background: #e3f2e9;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  font: 600 0.72rem var(--mono);
+  letter-spacing: 0.055em;
+  color: var(--muted);
+}
+small {
+  color: var(--muted);
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid #399a80;
+  outline-offset: 2px;
+}
+dialog {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  width: min(800px, 92vw);
+  max-height: 90dvh;
+  color: inherit;
+  box-shadow: 0 18px 80px #19382c33;
+}
+dialog::backdrop {
+  background: #15342c66;
+}
+.dialog-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+}
+article {
+  padding: 22px;
+  line-height: 1.6;
+}
+article h3 {
+  margin-top: 18px;
+}
+article button {
+  margin: 12px 6px 0 0;
+}
+pre {
+  white-space: pre-wrap;
+  font-family: var(--mono);
+}
+.warning {
+  padding: 12px;
+  background: #fff3d5;
+}
+.warning button {
+  margin-left: 12px;
+}
