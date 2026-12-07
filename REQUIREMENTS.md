@@ -1,15 +1,25 @@
 # DSA Lab · Product requirements
 
-**Status** Proposed implementation baseline. The first deliverable is the Graphs visualizer. Trees and Sequences & Lists are the next subject areas. Expose their navigation when they have working visualizers. This document specifies behavior independently of a frontend framework.
+**Status** Product requirements for the Graphs and Playground experience. The MVP includes the Graphs guide, Graph Visualizer, and Playground. Trees and Sequences & Lists remain planned. See the [technical design](TECHNICAL_DESIGN.md) for the current implementation.
 
-The [Contest Math Workbench design](CONTEST_MATH_WORKBENCH.md) covers the planned math module.
+The [Contest Math Workbench design](CONTEST_MATH_WORKBENCH.md) covers the two shipped Math Concepts lessons and the planned tools.
 
 ## 1. Primary journey
 
-1. Open Graphs and immediately see an editable example at the top and its rendered graph directly below. Default to an undirected, unweighted, 1-based graph and DFS from vertex 1. Initial playback is paused at the start so a beginner can inspect the input.
+```mermaid
+flowchart LR
+    Home["Home"] --> Guide["Graphs guide"]
+    Guide --> Visualizer["Graph Visualizer"]
+    Visualizer -->|"Read editorial"| Editorial["Editorial dialog"]
+    Visualizer -->|"Open Playground"| Playground["Playground"]
+    Home -->|"Direct navigation"| Playground
+    Playground -->|"Run & Visualize on a graph starter"| Replay["Replay dialog"]
+```
+
+1. From the Graphs guide, open Graph Visualizer to see an editable example at the top and its rendered graph directly below. Default to an undirected, unweighted, 1-based graph and DFS from vertex 1. Initial playback is paused at the start so a beginner can inspect the input.
 2. Choose an algorithm from a grouped selector above the drawing. Update its parameter controls, show the starting state, then play automatically. Each algorithm must have a runnable example one selection away. Preserve the current graph whenever compatible.
 3. Watch the drawing, the algorithm’s working data, and a one-sentence explanation change together. Back and Next move by one decision, including decisions to skip an edge. Keep the drawing in place across steps.
-4. Choose **How it works** for an editorial or **Playground** for runnable code. Both actions are secondary to the visualization. Neither is needed to enter input, change algorithms, or watch a complete run.
+4. Choose **Read editorial** for an editorial or **Open Playground** for runnable code. Both actions are secondary to the visualization. Neither is needed to enter input, change algorithms, or watch a complete run.
 
 ## 2. Page anatomy and visual design
 
@@ -17,7 +27,7 @@ The [Contest Math Workbench design](CONTEST_MATH_WORKBENCH.md) covers the planne
 |---|---|---|
 | 1 | Subject navigation | Graphs selected. Support direct navigation to the Graphs view. |
 | 2 | Graph input | Compact monospace edge-list editor, direction, weight mode, label base, example picker, Apply. Show vertex and edge counts from the applied header. Let the input panel collapse after inspection. |
-| 3 | Visualizer toolbar | Algorithm selector, relevant parameters, How it works, Playground. Keep Play prominent below the graph. Use labels alongside unfamiliar icons. |
+| 3 | Visualizer toolbar | Algorithm selector, relevant parameters, Read editorial, Open Playground. Keep Play prominent below the graph. Use labels alongside unfamiliar icons. |
 | 4 | Graph stage | Largest surface. Draw edges beneath labeled nodes. Use arrowheads for directed edges. Keep weight labels legible during highlights. Allow pan, zoom and Fit graph. |
 | 5 | State and playback | Desktop places working data beside the stage. Show current action, playback controls and step count immediately adjacent to the drawing. Mobile stacks working data below playback. |
 | 6 | Result | On completion show the answer appropriate to the task, with its vertices or edges emphasized on the same drawing. |
@@ -63,13 +73,15 @@ Use these preset edges in the listed order. A pair denotes endpoints and a tripl
 | Kahn | Directed | (1,3), (2,3), (2,4), (3,5), (4,5), (5,6), (5,7) | Vertex 5 waits for both prerequisites. Cyclic variant adds (6,5), leaving 7 blocked downstream. |
 | Dijkstra | Directed, weighted | (1,2,8), (1,3,2), (3,2,1), (2,4,2), (3,5,6), (4,6,1), (5,6,3), (6,7,2) | The first route to 2 costs 8. A later route costs 3 and lowers the eventual cost to 7 to 8. |
 | 0–1 BFS | Directed, weighted | (1,2,1), (1,3,0), (3,2,0), (2,4,1), (3,5,1), (5,6,0), (4,6,1), (6,7,0) | The zero-cost detour improves vertex 2 before its original entry is processed. |
+| Bipartite check | Undirected | (1,2), (1,3), (2,4), (3,4), (5,6) | Opposite colors propagate across each component. Vertex 7 is isolated. |
+| Floyd–Warshall | Undirected, weighted | (1,2,5), (1,3,12), (2,3,3), (3,4,1), (4,5,6), (5,6,2) | Allowing vertex 2 improves the cost from 1 to 3 from 12 to 8. |
 | Kruskal | Undirected, weighted | (1,2,1), (2,3,2), (1,3,3), (3,4,4), (4,5,1), (5,6,2), (4,6,3), (6,7,5) | Two edges of weight 3 close cycles. The final tree costs 15. |
 
 Loading a preset applies its graph and settings together. For an incompatible algorithm selection, keep the graph visible, explain the failed precondition and offer **Load example and play**. For a compatible selection, preserve the input, layout and valid parameters. Sources default to the smallest vertex, optional targets to “All reachable”, and invalidated choices revert to those defaults.
 
 ## 4. Algorithm catalog and trace specification
 
-Implement the first four rows as the first usable milestone. All seven belong to the Graphs release. Group DFS, BFS and components under Traversal, topological sort under Ordering, Dijkstra and 0–1 BFS under Shortest paths, and Kruskal under Spanning trees. Show the familiar algorithm names in the selector.
+Group DFS, BFS, components and bipartite check under Traversal, topological sort under Ordering, Dijkstra, 0–1 BFS and Floyd–Warshall under Shortest paths, and Kruskal under Spanning trees. Show the familiar algorithm names in the selector.
 
 | Algorithm | Inputs and applicability | Required visual decisions and output | Reference complexity |
 |---|---|---|---|
@@ -79,6 +91,8 @@ Implement the first four rows as the first usable milestone. All seven belong to
 | Topological sort (Kahn) | Directed. No parameters. Cyclic input is a valid teaching case. | Display indegrees and a FIFO queue initialized with zero-indegree vertices in ascending order. Emit a vertex, decrement each outgoing neighbor, enqueue at zero. Output one valid order. If processing stalls early, show the partial order and residual vertices. Explain that the residual graph contains a cycle and may include downstream vertices. | O(V+E) time |
 | Dijkstra | Source, optional target. Either direction. Requires nonnegative weights. Unweighted edges cost 1. | Show min-heap entries, tentative distances, extract, relax, unsuccessful relaxation, stale-entry skip and finalization. Keep both old and improved entries visible until popped. Output minimum costs or one minimum-cost path. | O((V+E) log(E+2)) time with a lazy binary heap |
 | 0–1 BFS | Source, optional target. Every edge cost must be 0 or 1. Unweighted edges cost 1. | Show deque ends. On strict improvement, push a cost-0 edge’s endpoint to the front or a cost-1 edge’s endpoint to the back. Store insertion distance and skip stale entries. Show distances and one minimum-cost path when requested. | O(V+E) time |
+| Bipartite check | Undirected. No parameters. | Color each component, including isolates. Show forced opposite colors and highlight the first conflict. | O(V+E) time |
+| Floyd–Warshall | Either direction. Nonnegative weights in this lesson. No parameters. | Show the distance matrix and the changes after each intermediate vertex. Keep the cheapest parallel edge and display infinity for unreachable pairs. | O(V³) time |
 | Kruskal | Undirected. No source. Unweighted edges cost 1. | Show edges sorted by (weight, input row), current disjoint-set groups, accepted merges and skipped same-group edges. Output chosen edges, total weight and component count. Label disconnected results “minimum spanning forest”. Negative weights are valid. | O(V+E log(E+2)) time |
 
 **Trace conventions.** DFS stops at target entry, BFS at target dequeue, and weighted shortest-path algorithms at the first non-stale target extraction. Source equal to target yields a single-vertex path and zero hops or cost. Exhausting the frontier without reaching the target yields “Unreachable”. Use infinity for unknown distances. Only strict improvements replace shortest-path parents. Break equal Dijkstra heap priorities by vertex label. DFS paths make no minimum-length guarantee. Every shortest-path result labels its unit as hops or cost. All three language implementations must honor these conventions.
@@ -94,7 +108,7 @@ Generate a deterministic ordered trace from the applied graph, algorithm and par
 
 ## 6. Algorithm editorial
 
-**How it works** opens a large, scrollable dialog for the selected algorithm. Pause playback, preserve the step, move focus into the dialog, support Escape and a labeled Close button, then restore focus to the opener. On mobile use a full-height sheet. Closing leaves playback paused.
+**Read editorial** opens a large, scrollable dialog for the selected algorithm. Pause playback, preserve the step, move focus into the dialog, support Escape and a labeled Close button, then restore focus to the opener. On mobile use a full-height sheet. Closing leaves playback paused.
 
 Each editorial must cover the question answered, accepted graph types, parameters, intuition, step-by-step procedure, a short correctness explanation, time and auxiliary space with data-structure assumptions, a worked example, and one common CP mistake. Use “vertex” and “edge” consistently and define technical terms on first use. The worked example must identify its input and expected answer. Include a **View this step** action for at least one decision in the current run. It closes the dialog and seeks to that event paused. For a graph that fails preconditions, explain the issue and link to the compatible preset instead. Examples should teach a distinction specific to the algorithm, such as discovery versus finalization for Dijkstra.
 
@@ -105,7 +119,7 @@ Open a dedicated view with an original split-pane layout. Desktop shows problem 
 - Provide complete C++17, Java 17 and Python 3 reference programs for every catalog algorithm. Default to C++ on first use and remember the last selected language locally. Java entry class is Main. Programs read standard input and print a deterministic result. Preload the current graph and parameter values.
 - Standard input uses the graph editor format followed by one parameter line containing source and, when selected, target. Omit that line for algorithms without parameters. Generate explicit direction, weight mode and label-base constants in the starter code and display these settings beside stdin. Include the exact input/output contract and an example in the notes.
 - Reference stdout uses labeled lines. Traversals print discovery order, BFS and weighted shortest paths print distances in ascending vertex order (INF for unreachable), and target mode prints the requested path or Unreachable plus hops or cost when applicable. Early-stop target runs omit incomplete distance tables. Components print one group per line in discovery order. Kahn prints order and completion status. Kruskal prints chosen edge rows in acceptance order and total cost. Keep formatting identical across languages.
-- Keep code and stdin drafts per algorithm and language for the session. When the graph changes, offer an explicit reload of the visualizer input and matching starter settings. Confirm before replacing an edited program. The main Graphs page retains its reference playback. The Playground owns the replay produced by the edited program.
+- Keep code and stdin drafts per language and starter input for the session. Opening Playground from the visualizer carries over the latest applied graph and parameters. Confirm before resetting a starter and its input. The main Graphs page retains its reference playback. The Playground owns the replay produced by the edited program.
 - **Run** executes the selected language. Show queued, compiling where applicable, running, finished, compile error, runtime error, timeout and unavailable states. Separate stdout, stderr and compiler diagnostics. Allow cancellation and ignore late results from superseded runs.
 ### Static hosting and local execution
 
@@ -138,7 +152,7 @@ Provide a visible **Back to code** action and Escape support. Keep keyboard focu
 | Replay fidelity | Pause after a skip, step backward then forward, and compare the entire drawing and state panel. Open the editorial and playground and return to the same paused step. |
 | Playground popup | Reverse the DFS starter’s neighbor order on the default graph. Run & Visualize opens over the editor and shows 1→3 as the first inspected edge. Compare shows 1→2 for the reference. Close and reopen the replay at the same step without rerunning. Verify the editor cursor and the main Graphs playback are preserved. |
 | Static deployment | From the published repository subpath, refresh the Playground directly, cold-load each toolchain and execute an edited starter. Verify no code or input leaves the device. Record download size, cold and warm run times, cancellation and trace replay on desktop, Android Chrome and physical iPhone/iPad Safari. |
-| Code parity | Run each of the 21 starters on its canonical fixture. Compare parsed output with the visualizer result. Also cover source equals target, unreachable targets, 0-based input and ties. A user edit that changes stdout appears after Run. |
+| Code parity | Run each of the 27 graph starters on its canonical fixture. Compare parsed output with the visualizer result. Also cover source equals target, unreachable targets, 0-based input and ties. A user edit that changes stdout appears after Run. |
 | Accessibility and layout | Complete the default journey using keyboard alone and again at 360 px width. In reduced-motion mode, algorithm selection is paused. Every highlighted decision has a readable textual equivalent. |
 
 ## 9. Delivery order

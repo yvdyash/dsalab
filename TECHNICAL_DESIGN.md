@@ -35,18 +35,33 @@ The home page marks Trees and Sequences & Lists as planned. The [Contest Math Wo
 DSA Lab is a single-page application written in HTML, CSS, and vanilla JavaScript using native ES modules. The static host serves the page, modules, styles, source templates, and bundled binary assets. The browser computes reference traces, runs code, renders graphs, and stores UI state. The project has no application server, compiler API, database, bundler, or frontend build step.
 
 ```mermaid
-flowchart LR
-    Pages["GitHub Pages or another static host"] --> App["Browser app"]
-    App --> Graph["Graph parser and reference algorithms"]
-    Graph --> Player["SVG renderer and playback controls"]
-    App --> Math["Modular arithmetic and game engines"]
-    App --> Editor["Source editor and standard input"]
-    Editor --> Worker["Language adapter and Web Worker"]
-    Assets["Static toolchain assets"] --> Worker
-    Worker --> Output["Standard output and diagnostics"]
-    Output --> Replay["Graph trace capture and replay"]
-    Graph --> Replay
-    Replay --> Player
+flowchart TD
+    Host["Static host: app, starters, and C++ assets"]
+    Upstream["Static runtime hosts: Java and Python assets"]
+
+    subgraph Browser["Browser"]
+        Router["Hash router and page shell"]
+        Input["Graph input: parse, validate, and lay out"]
+        Reference["JavaScript graph algorithms"]
+        Stage["SVG stage, playback, and execution state"]
+        Math["Math Concepts: calculation engines and lesson views"]
+        Editor["Playground editor and standard input"]
+        Worker["Web Worker: compile or interpret"]
+        Output["Output and diagnostics"]
+
+        Router --> Input
+        Router --> Math
+        Router --> Editor
+        Input --> Reference --> Stage
+        Input -->|"Applied graph and parameters"| Editor
+        Editor -->|"Source and stdin"| Worker
+        Worker --> Output
+    end
+
+    Host --> Router
+    Host -->|"Starter files"| Editor
+    Host -->|"C++ toolchain"| Worker
+    Upstream --> Worker
 ```
 
 | Source | Responsibility |
@@ -86,6 +101,23 @@ The runtime loader imports adapters on demand. On a typical first visit, the app
 
 ## 5. How edited code becomes a graph replay
 
+```mermaid
+flowchart TD
+    Action["Run & Visualize"] --> Draft["Current source, stdin, and starter settings"]
+    Draft -->|"Stdin and graph settings"| Snapshot["Parse and validate graph input"]
+    Draft -->|"Source and stdin"| Worker["Language worker"]
+    Snapshot -->|"Input valid"| Worker
+    Snapshot --> Reference["Reference trace on the same input"]
+    Snapshot -->|"Parsed graph"| Replay["Replay dialog"]
+    Worker -->|"Stdout"| Capture["Separate trace records from program output"]
+    Worker -->|"Stderr"| Diagnostics["Diagnostics"]
+    Capture -->|"Ordinary output"| Output["Output pane"]
+    Capture -->|"Recorded events"| Replay
+    Capture -->|"Recorded events"| Compare["Compare recorded decisions"]
+    Reference --> Compare
+    Compare -->|"First difference or match"| Replay
+```
+
 1. **Run & Visualize** parses the current stdin with the starter's graph settings, validates source and target, and computes a reference trace for that exact input.
 2. Instrumented starter code writes newline-delimited stdout records beginning with `@trace ` followed by JSON. Each record includes an event kind and message, with an optional vertex and input-order edge ID. The capture layer handles lines split across worker messages, separates trace records from ordinary stdout, and retains up to 4,000 replay frames.
 3. While the program runs, the dialog shows status. After it finishes, the shared graph stage and player replay the captured events. The comparison aligns supported decisions by kind, vertex, and edge, then seeks to the first difference. It also displays the reference result and the program's stdout.
@@ -110,6 +142,5 @@ For local development, use `npm run dev` and open `http://127.0.0.1:5173`. The c
 
 ## 8. Verification
 
-- **Automated tests.** All 13 Node tests passed. They cover graph algorithms and validation, trace capture and comparison, modular arithmetic, the subtraction game, and Python starter parity with the reference algorithms.
-- **Browser smoke test.** Headless Chrome served the app from a local `/dsatools/` subpath to exercise a GitHub Pages-style URL. Graph navigation and stepping, the editorial challenge, both math lessons, and browser execution with matching BFS replay passed for C++17, Java 17, and Python 3.
-- **Production deployment.** The checks used a local static server. Publishing and verification on a GitHub Pages URL remain pending.
+- **Automated tests.** The MVP run passed 15 Node tests and 22 Playwright tests. The browser suite steps through all nine graph visualizers, exercises both math lessons, checks navigation at three viewport widths, and runs all nine graph starters and three modular inverse cases in C++17, Java 17, and Python 3.
+- **Project subpath.** A local `/dsa-lab/` smoke test loaded Modular Arithmetic and opened its composite-modulus Playground starter. Use the published Pages URL for production verification.

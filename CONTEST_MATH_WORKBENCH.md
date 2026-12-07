@@ -1,10 +1,23 @@
 # DSA Lab · Contest Math Workbench
 
-**Status:** Design for implementation. The workbench teaches five contest math concepts through small experiments, worked derivations, and practice problems. Each tool runs on a static site using JavaScript. The page needs no login, backend, compiler, or judge integration.
+**Status** Math Concepts ships with Modular Arithmetic and the subtraction game. Prime sieves, factorization, CRT, combinatorics, Nim, and Sprague–Grundy remain planned. The lessons run locally in JavaScript. Optional modular inverse examples open in the Playground.
 
 ## 1. Learning flow and layout
 
-Add **Contest Math** to the site drawer when the first tool ships. The landing route is `#math`. Each tool has a shareable route, such as `#math/modular`, `#math/sieve`, `#math/crt`, `#math/combinatorics`, and `#math/games`.
+Open **Math Concepts** at `#math`. The current lesson routes are `#math/modular` and `#math/games`. Planned lessons will use the same route structure.
+
+```mermaid
+flowchart TD
+    Math["Math Concepts overview"]
+    Math --> Modular["Modular Arithmetic"]
+    Math --> Game["Game Theory: subtraction game"]
+    Math -.-> Future["Planned: sieve, CRT, and combinatorics"]
+    Modular --> Map["Residue map and inverse walkthroughs"]
+    Modular --> Code["Optional Playground examples"]
+    Game --> Play["Play against the computer"]
+    Game --> Table["Inspect the winning and losing states"]
+    Game -.-> Later["Planned: Nim and Sprague–Grundy"]
+```
 
 1. **Open an example.** The tool opens with populated inputs and a one-sentence question. Reset restores the example.
 2. **Predict.** Each built-in example asks one concrete question, such as which residue maps to 1 or which game move leaves a losing position. Prediction is optional and local to the page.
@@ -16,17 +29,17 @@ Desktop puts inputs and visual side by side when space allows. On phones, order 
 
 ## 2. Modular arithmetic · Can I divide?
 
-**Controls.** Modulus `m` from 2 to 32 and multiplier `a` plus right-hand side `b`, each a signed integer with absolute value at most 10⁶. Normalize residues to `0…m−1`. The default is `3x ≡ 1 (mod 7)`. Include presets for `2x ≡ 1 (mod 6)` and `2x ≡ 4 (mod 6)`.
+**Controls.** Modulus `m` from 2 to 32 and multiplier `a` plus right-hand side `b`, each a signed integer with absolute value at most 10⁶. Normalize residues to `0…m−1`. The default is `2x ≡ 3 (mod 7)`. The other presets are `2x ≡ 1 (mod 6)` and `2x ≡ 4 (mod 6)`.
 
 **Visual.** Show two rows of residues. Draw an arrow from each `x` to `a·x mod m`. Selecting a result highlights every incoming arrow. Show Euclidean divisions as a step table with dividend, divisor, quotient, and remainder. The final row shows coefficients satisfying Bézout’s identity. Add a solution row for the entered equation.
 
-**Derivation.** If `gcd(a,m)=1`, Bézout gives `au+mv=1`, so `u mod m` is the inverse. In the default example `7=2·3+1`, hence `3·(−2)+7·1=1`, and the inverse is 5. If `g=gcd(a,m)>1`, the multiplier has no inverse. The general congruence has solutions exactly when `g` divides `b`. Reduce by `g`, then lift the one solution modulo `m/g` into `g` solutions modulo `m`. Handle reduced modulus 1 directly.
+**Derivation.** If `gcd(a,m)=1`, Bézout gives `au+mv=1`, so `u mod m` is the inverse. In the default example `7=3·2+1`, so `2·(−3)+7·1=1`. The inverse of 2 is 4 and the equation has the solution 5. If `g=gcd(a,m)>1`, the multiplier has no inverse. The general congruence has solutions exactly when `g` divides `b`. Reduce by `g`, then lift the one solution modulo `m/g` into `g` solutions modulo `m`. Handle reduced modulus 1 directly.
 
-**Acceptance.** Default maps 5 to 1. For `m=6,a=2,b=1` show no solution. For `m=6,a=2,b=4` show solutions 2 and 5 while still reporting that the multiplier has no inverse. With `a=0,b=0`, every residue is a solution.
+**Acceptance.** The default maps 5 to 3. Selecting output 1 highlights the inverse 4. For `m=6,a=2,b=1` show no solution. For `m=6,a=2,b=4` show solutions 2 and 5 while still reporting that the multiplier has no inverse. With `a=0,b=0`, every residue is a solution.
 
 **Practice.** Compute the coefficients required by [Aizu Online Judge · Extended Euclid Algorithm](https://onlinejudge.u-aizu.ac.jp/courses/library/6/NTL/1/NTL_1_E). Adapt the Euclidean step table to return the required coefficients.
 
-## 3. Prime sieve and factorization · Learn more from each mark
+## 3. Planned · Prime sieve and factorization · Learn more from each mark
 
 **Controls.** Upper bound `N` from 2 to 200, with default 60. Toggle **Prime sieve** and **Smallest prime factor**. Select any value from 1 to `N` to inspect. Default to 60, and provide a square example such as 49.
 
@@ -38,7 +51,7 @@ Desktop puts inputs and visual side by side when space allows. On phones, order 
 
 **Practice.** Precompute smallest prime factors for the maximum query value, then count the exponents in each query for [CSES · Counting Divisors](https://cses.fi/problemset/task/1713/).
 
-## 4. Chinese remainder theorem · Align two schedules
+## 4. Planned · Chinese remainder theorem · Align two schedules
 
 **Controls.** Two congruences `x≡a (mod m)` and `x≡b (mod n)`. Moduli range from 2 to 32. Residues accept signed integers of absolute value at most 10⁶. Default to `x≡2 (mod 3)` and `x≡3 (mod 5)`.
 
@@ -50,7 +63,7 @@ Desktop puts inputs and visual side by side when space allows. On phones, order 
 
 **Practice.** For an advanced application, learn how congruences reconstructed from permutation cycles reveal a hidden number. The workbench covers the merge step. The original task also requires designing the probe and handling an interactive judge. [AtCoder ABC286 F · Guess The Number 2](https://atcoder.jp/contests/abc286/tasks/abc286_f?lang=en)
 
-## 5. Combinatorics · Three ways to count the same choice
+## 5. Planned · Combinatorics · Three ways to count the same choice
 
 **Controls.** `n` from 0 to 200 and `r` from 0 to `n`. Default to `C(5,2)=10`. Exact mode uses JavaScript `BigInt`. Optional modulus from 2 through 10⁹. Use method tabs with eligibility and estimated operation or table counts.
 
@@ -88,10 +101,10 @@ Desktop puts inputs and visual side by side when space allows. On phones, order 
 
 | Responsibility | Implementation |
 |---|---|
-| Route and catalog | Add math routes to the existing hash router. Keep labels, presets, route IDs, and practice links in a catalog. Load only the active tool. |
+| Route and catalog | Use the existing hash router and the Math Concepts topic catalog. Mount each lesson on its first visit and keep its state when the learner switches topics. |
 | Math logic | Plain ES modules, one per topic, with shared Euclidean and normalized modulo helpers. Take validated inputs and return result values and teaching steps. Keep DOM and playback timers outside the math logic. |
 | Visualization | Use semantic tables and grids by default. The residue mapping and CRT lanes may use SVG with text equivalents. Reuse the existing player for deterministic step sequences. Record prime passes and small tables at teaching granularity. |
 | Browser budget | Enforce the UI bounds in the math entry points. Keep large table rendering windowed. Calculate locally on Apply, with no third-party scripts or requests for the interactive tools. |
 | Testing | Unit-test the acceptance cases above. Use brute-force checks on small domains for congruence solutions, divisor counts, binomial coefficients, and win/lose states. Verify deep links, reset, validation, mobile layout, and keyboard playback in the browser. |
 
-**Delivery order.** Ship Modular Arithmetic and the single-pile Subtraction Game first. They cover both number theory and game theory with small, independently testable interfaces. Add CRT using the shared modular helpers, then Sieve and Combinatorics. Extend the game analysis with Nim and Sprague–Grundy once the single-pile flow is working.
+**Delivery order.** Modular Arithmetic and the single-pile subtraction game shipped first. Add CRT using the shared modular helpers, then Sieve and Combinatorics. Extend the game analysis with Nim and Sprague–Grundy once the single-pile flow is working.

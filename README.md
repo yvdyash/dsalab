@@ -2,6 +2,21 @@
 
 DSA Lab is a static learning workspace for data structures, algorithms, and competitive programming. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    Host["Static host"] --> App["DSA Lab in the browser"]
+    App --> Graph["Graph Visualizer: JavaScript reference traces"]
+    App --> Math["Math Concepts: calculations and interactive views"]
+    App --> Playground["Playground: editable code and input"]
+    Playground --> Worker["Web Worker: C++17, Java 17, or Python 3"]
+    Worker --> Output["Output and diagnostics"]
+    Worker -->|"Graph trace events"| Replay["Graph replay dialog"]
+```
+
+The visualizer generates its own reference trace. **Run & Visualize** executes the edited graph program and replays the events it emits. Source code and standard input stay in the browser. See the [technical design](TECHNICAL_DESIGN.md) for the runtime and replay data flow.
+
 ## Run locally
 
 Run `npm run dev` with Python 3 installed, then open <http://127.0.0.1:5173>. The app loads modules, starter files, and workers over HTTP. There is no build step.
