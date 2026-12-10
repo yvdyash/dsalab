@@ -2,11 +2,11 @@ import { hasMathExample, loadMathExample } from "./math-examples.js?v=2";
 import { graphRoutes } from "../ui/graph-navigation.js";
 import { catalog, hasSource } from "../algorithms/index.js";
 import { starter } from "../starters/index.js";
-import { warm } from "../runtime/index.js";
+import { warm } from "../runtime/index.js?v=2";
 import { programInput } from "./snapshot.js";
 import { mountPlayground } from "./view.js?v=3";
 import { replayDialog } from "./replay.js";
-import { execution } from "./execution.js";
+import { execution } from "./execution.js?v=2";
 import {
   localFileTypes,
   readLocalSource,

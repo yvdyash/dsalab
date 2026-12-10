@@ -1,4 +1,4 @@
-import { runtime } from "../runtime/index.js";
+import { runtime } from "../runtime/index.js?v=2";
 import { snapshot } from "./snapshot.js";
 import { capture } from "./capture.js";
 export function execution(ui, replay) {

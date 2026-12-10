@@ -1,6 +1,6 @@
 # DSA Lab · Product requirements
 
-**Status** Product requirements for the Graphs and Playground experience. The MVP includes the Graphs guide, Graph Visualizer, and Playground. Trees and Sequences & Lists remain planned. See the [technical design](TECHNICAL_DESIGN.md) for the current implementation.
+**Status** Product requirements for the Graphs and Playground experience. The MVP includes the Graphs guide, Graph Visualizer, and Playground. Trees, Sequences & Lists, and Dynamic Programming remain planned. See the [technical design](TECHNICAL_DESIGN.md) for the current implementation.
 
 The [Contest Math Workbench design](CONTEST_MATH_WORKBENCH.md) covers the two shipped Math Concepts lessons and the planned tools.
 
@@ -161,7 +161,13 @@ Provide a visible **Back to code** action and Escape support. Keep keyboard focu
 2. Add Dijkstra, 0–1 BFS and Kruskal, weighted and multigraph fixtures, and their editorials.
 3. Connect the playground, verify all three languages, and exercise compilation errors, cancellation and runtime download failures before declaring Graphs complete.
 
-Future subject tabs can reuse the input → drawing → selectable animation → editorial/playground interaction. Trees should begin with rooting and subtree traversal. Sequences & Lists should begin with arrays and strings (two pointers and sliding windows), then stacks, queues and linked lists.
+### Planned subject areas
+
+| Subject | Start here | Build toward |
+|---|---|---|
+| Trees | Root an undirected tree. Trace parent, depth, preorder, postorder, and subtree sizes. | Diameter, ancestor queries with binary lifting, then subtree DP once the learner understands postorder. |
+| Sequences & Lists | Show index changes in arrays and strings with prefix sums, two pointers, and sliding windows. | Singly linked list pointer changes, stack and monotonic stack, FIFO queue, deque, and binary heap operations behind a priority queue. |
+| Dynamic Programming | Follow factorial's call stack, compare Fibonacci recursion and memoization, then count routes through a grid. | Teach tabulation and extend to one-dimensional DP, minimum-cost paths, knapsack, and subsequences. See the [DP proposal](#11-proposed-dynamic-programming-section). |
 
 ## 10. Proposed advanced feature · Break the claim
 
@@ -172,3 +178,50 @@ Offer an optional challenge from the visualizer after a worked example. The lear
 **Reveal:** For example, changing (1,2) from 3 to 8 makes the shortcut return 8 on discovery. Freeze that trace and advance the reference run on the same drawing: it extracts 3 at cost 2, improves 2 to cost 3 via 1→3→2, then extracts 2. Show both paths and costs. The distinction to explain is when a tentative distance becomes final. If the costs still agree, show the observed tie or agreement and allow another edit. An equal-cost alternative path alone does not refute a minimum-cost claim.
 
 Run both traces locally on an isolated copy of the preset. Let the learner predict before revealing, step through the first consequential difference and reset the challenge. Keep the deliberately flawed rule labeled throughout. Returning to the visualizer restores the prior graph and paused step. This is a proposal for a pilot after reference playback is working.
+
+
+## 11. Proposed Dynamic Programming section
+
+This section is a proposal for review. The first release would teach learners to define a subproblem in words, spot repeated work, and derive an evaluation order. The same worked example should carry from the explanation to the visualizer and code. Every lesson should explain why the recurrence is correct, what each state means, and where its time and space costs come from.
+
+### Lesson progression
+
+| Lesson | Question the learner answers | What to visualize |
+|---|---|---|
+| Factorial | What is on the stack while waiting for `factorial(n-1)`? When does multiplication occur? | Start at `5!`. Show one call per level down to `0! = 1`, then return values 1, 1, 2, 6, 24, and 120. The chain makes `n+1` calls and has no overlapping subproblems. Recursion takes O(n) time and O(n) stack space under the usual unit-cost arithmetic model. An iterative loop uses O(1) auxiliary space. |
+| Fibonacci | Why does a short recursive program make so many calls? What happens if siblings share results? | Start with `F(8)`, where `F(0)=0` and `F(1)=1`. Highlight every occurrence of the same argument, then replay with a memo table. Add tabulation as the third view and show which two earlier states each entry reads. |
+| Grid paths | How many routes reach the bottom-right if every move is right or down? | Start with an open 5×5 grid and 70 routes. Follow the final move backward to derive the recurrence, then show the same dependencies in a recursive call tree, a memo cache, and a table. Add obstacles as a second example to make zero-path states visible. |
+
+### Featured interaction · Collapse repeated calls
+
+Use three linked views of one run. The **call tree** shows each invocation, the **state panel** groups calls by their argument, and the **stack or table** shows what is pending and what is already known. Select `F(4)` to highlight all its occurrences. Then switch on memoization and step to the first later call that reuses its value. Visually stop that branch at the cache hit and show the fetched result. A separate counter can show how many calls the skipped subtree would have used in the naive run.
+
+Keep the same input and recurrence when switching between **Recursion**, **Memoization**, and **Tabulation**. Let learners make a prediction before revealing the next event. Show individual computations, waiting calls, completed values, and cache hits with labels as well as colors. Provide a step transcript and a compact current-stack view on phones, with the tree in a bounded scrollable region.
+
+Explain the counters before showing the speedup. For naive Fibonacci, the number of calls obeys `T(n) = 1 + T(n−1) + T(n−2)` with one call at either base case. This is exponential, about Θ(φⁿ), where φ ≈ 1.618. O(2ⁿ) is a useful upper bound because each call branches at most twice. For `F(8)`, the naive run makes 67 calls while there are only nine distinct states. With base cases cached too, memoization makes 15 calls, computes nine states, and hits the cache six times. Both memoization and tabulation take Θ(n) time. Memoization uses Θ(n) memo and stack space. Tabulation initially keeps the whole table, then a follow-up shows the two-value, O(1)-space version and explains why it works.
+
+### From the grid problem to a recurrence
+
+1. **Name the state.** Let `ways[r][c]` count all valid routes from the top-left to cell `(r,c)`.
+2. **Look at the final move.** Every route entering a cell came from above or from the left. These two groups are disjoint because their final moves differ.
+3. **Write the recurrence and boundary conditions.** Add the counts from above and left. Use zero outside the grid or on a blocked cell. An open start has one way, the empty path. A blocked start or destination yields zero.
+4. **Choose an order.** The memoized version starts at the destination and asks for its predecessors. Tabulation can fill row by row because the cells above and to the left already have answers. Highlight those exact cells before revealing a new value.
+5. **Count the work.** Memoization computes at most `R × C` states. Tabulation visits all `R × C` cells. Each state reads at most two predecessors, so worst-case time is O(RC) in both versions. The memo table uses O(RC) space and its stack reaches O(R+C) depth. Start tabulation with a full table, then show the optional one-row O(C)-space version.
+
+Teach why a memo entry of zero still means **computed**. Mark unseen cells explicitly. Include one-cell, one-row, blocked-start, blocked-destination, and disconnected grids. On the full 5×5 grid, use the table to verify 70 routes and optionally check the result by choosing four down moves among eight moves. In the contest version, the grid has walls and the answer is modulo `10⁹ + 7`. This is a natural link back to the modular arithmetic lesson. [AtCoder Grid 1](https://atcoder.jp/contests/dp/tasks/dp_h)
+
+### Contest progression and editorials
+
+1. **Minimum-cost grid path.** Keep the dependency structure and change the meaning from a count to a minimum cost. Show why unreachable states use infinity and how parent decisions reconstruct a path.
+2. **Frog jumps.** Start with jumps of length 1 or 2 at a cost based on height difference. Derive a one-dimensional minimum-cost DP. Extend the jump limit to expose the cost per state. [AtCoder Frog 1](https://atcoder.jp/contests/dp/tasks/dp_a)
+3. **0/1 knapsack.** Add capacity as a second state dimension. Show why the take and skip branches refer to the previous item row. After establishing the table, teach why a compressed capacity loop runs backward. [AtCoder Knapsack 1](https://atcoder.jp/contests/dp/tasks/dp_d)
+4. **Longest common subsequence.** Use two prefix lengths as the state. Compare match and mismatch transitions, then reconstruct one subsequence from the table. Keep this after the learner can read a two-dimensional dependency diagram. [AtCoder LCS](https://atcoder.jp/contests/dp/tasks/dp_f)
+
+Each editorial should start with the full task and a worked sample, then derive the state from the question, explain why every transition covers all choices, show an evaluation order, calculate complexity as states times work per state, and work through one incorrect recurrence or initialization. Supply small practice prompts and expected answers. Add matching C++17, Java 17, and Python 3 examples once the lesson's reference trace and input contract are stable.
+
+### Browser implementation and verification
+
+- Store lesson descriptions, default inputs, and runnable examples separately from the calculation modules. Generate deterministic call, return, memo read/write, and table update events in plain JavaScript. Render the tree and table from these events. Reuse playback controls where their semantics fit.
+- Start with Fibonacci `n=8`, allow at most `n=12` in the full naive tree, and cap the naive grid view to at most 5×5. Allow up to 12×12 in optimized grid views. Label these as visualization limits and use exact integer results within the proposed bounds. Count larger naive runs by recurrence only if a later lesson adds a count-only mode.
+- Test that all three methods agree on outputs, memoized states are computed at most once, and table reads only touch completed dependencies. Check Fibonacci call and hit counts, the 5×5 result, obstacle cases, invalid input, playback reset, and keyboard operation at phone and desktop widths.
+- Deliver factorial and Fibonacci first with the shared comparison interaction. Add grid paths once the call-tree and cache views read clearly. Add the contest progression after the core lessons and regression tests are stable.

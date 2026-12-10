@@ -38,6 +38,24 @@
   margin-top: 18px;
   width: fit-content;
 }
+.learning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.learning-actions .learn-action {
+  margin-top: 0;
+}
+.learn-action:hover {
+  background: #06473c;
+}
+.learn-action:focus-visible,
+.site-footer a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .learning-section {
   margin: 24px 0 42px;
 }
@@ -322,11 +340,47 @@ dialog.site-drawer {
   font-size: 0.9rem;
   color: var(--muted);
 }
-.home-credit {
+.site-footer {
+  background: #eaf3ee;
   border-top: 1px solid var(--line);
-  padding-top: 20px;
 }
-.home-credit p {
-  margin-top: 6px;
+.site-footer-inner {
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px 4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+}
+.site-footer-identity {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.site-footer-identity small {
   color: var(--muted);
+}
+.site-footer nav {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.site-footer nav a {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--accent);
+  font-weight: 650;
+}
+.site-footer nav a:hover {
+  border-color: var(--accent);
+}
+.site-footer nav svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }

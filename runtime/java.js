@@ -1,4 +1,4 @@
-import { download } from "./java/download.js";
+import { download } from "./java/download.js?v=2";
 import { javaRequest } from "./java/request.js";
 export async function preload() {
   await download();

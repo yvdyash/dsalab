@@ -73,3 +73,36 @@ test("home preview, drawer, and breadcrumbs agree with the active page", async (
     "Game Theory",
   );
 });
+
+test("Home and About have consistent actions and the shared footer", async ({
+  page,
+}) => {
+  await page.goto("/#home");
+  const hero = page.locator(".learning-hero");
+  const graphs = hero.getByRole("link", { name: "Explore Graphs" });
+  const math = hero.getByRole("link", { name: "Explore Math Concepts" });
+  await expect(graphs).toHaveCSS("background-color", "rgb(8, 99, 84)");
+  await expect(math).toHaveCSS("background-color", "rgb(8, 99, 84)");
+  await expect(math).toHaveAttribute("href", "#math");
+
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toContainText("© 2026 DSA Lab");
+  await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/yvdyash/dsalab",
+  );
+  await footer.getByRole("link", { name: "About us" }).click();
+
+  const about = page.getByRole("main");
+  for (const name of [
+    "Read the Graphs guide",
+    "Explore Math Concepts",
+    "Open the Playground",
+  ]) {
+    await expect(about.getByRole("link", { name })).toHaveCSS(
+      "background-color",
+      "rgb(8, 99, 84)",
+    );
+  }
+  await expect(footer).toBeVisible();
+});

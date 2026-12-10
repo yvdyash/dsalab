@@ -23,7 +23,8 @@ for (const [language, filename] of Object.entries(filenames)) {
   test(`${language} runs all graph starters and all three modular inverse examples`, async ({
     page,
   }) => {
-    test.setTimeout(180_000);
+    // Each Java example starts its own compiler worker.
+    test.setTimeout(language === "java" ? 360_000 : 180_000);
     await page.goto("/#playground");
     await page
       .getByRole("combobox", { name: "Language" })

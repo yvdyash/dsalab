@@ -6,9 +6,9 @@ import {
 } from "./ui/graph-navigation.js?v=8";
 import { fillIcons } from "./ui/icons.js";
 import { visualizer } from "./ui/visualizer.js?v=3";
-import { playground } from "./playground/index.js?v=4";
-import { warmAfterPaint } from "./runtime/index.js";
-import { mountLearningPages } from "./ui/learning-pages.js?v=8";
+import { playground } from "./playground/index.js?v=5";
+import { warmAfterPaint } from "./runtime/index.js?v=2";
+import { mountLearningPages } from "./ui/learning-pages.js?v=9";
 
 import { mathWorkbench } from "./math/index.js?v=11";
 

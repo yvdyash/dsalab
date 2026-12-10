@@ -8,7 +8,10 @@ export function mountLearningPages() {
       <div><span class="eyebrow">Data structures &amp; algorithms</span>
       <h1>See how algorithms solve problems.</h1>
       <p>Step through an algorithm, understand why it works, then apply it to a real competitive programming problem.</p>
-      <div class="math-actions"><a class="learn-action" href="#graphs">Explore Graphs</a><a href="#math">Explore Math Concepts</a></div></div>
+      <div class="learning-actions">
+        <a class="learn-action" href="#graphs">Explore Graphs</a>
+        <a class="learn-action" href="#math">Explore Math Concepts</a>
+      </div></div>
       <section class="home-preview" aria-labelledby="homePreviewTitle">
         <h2 id="homePreviewTitle">Live preview · Breadth-first search</h2>
         <div class="hero-graph canvas"></div>
@@ -22,12 +25,16 @@ export function mountLearningPages() {
         <div class="learn-card"><h3>Graphs</h3><p>Explore connections, find shortest routes and reason about dependencies.</p><a href="#graphs">Read the Graphs guide</a></div>
         <div class="learn-card"><h3>Math Concepts</h3><p>See when modular division works and trace the winning moves in a subtraction game.</p><a href="#math">Explore Math Concepts</a></div>
         <div class="learn-card"><h3>Playground</h3><p>Run C++, Java, or Python in your browser. Load a starter or open a local source file.</p><a href="#playground">Open the Playground</a></div>
-        <div class="learn-card"><h3>Trees <small>Planned</small></h3><p>Root a tree, trace a traversal and see how subtree information flows.</p></div>
-        <div class="learn-card"><h3>Sequences &amp; Lists <small>Planned</small></h3><p>Work through arrays, strings, stacks, queues and linked lists.</p></div>
       </div>
     </section>
-    <section class="learning-section"><h2>From trace to contest</h2><p>Predict the next step. Inspect the stack, queue or distances when your prediction differs. Then open a linked contest problem and adapt the editable starter to its input and output.</p></section>
-    <footer class="home-credit"><a href="#about">About DSA Lab</a></footer>`;
+    <section class="learning-section"><h2>On the roadmap</h2>
+      <div class="topic-grid">
+        <article class="learn-card"><h3>Trees</h3><p>Root a tree, trace its traversals, and see how information moves between parents and children.</p></article>
+        <article class="learn-card"><h3>Sequences &amp; Lists</h3><p>Explore arrays, strings, linked lists, stacks, queues, deques, and priority queues.</p></article>
+        <article class="learn-card"><h3>Dynamic Programming</h3><p>Trace recursive calls, see where memoization saves work, and learn how to fill a DP table.</p></article>
+      </div>
+    </section>
+    <section class="learning-section"><h2>From trace to contest</h2><p>Predict the next step. Inspect the stack, queue or distances when your prediction differs. Then open a linked contest problem and adapt the editable starter to its input and output.</p></section>`;
 
   document.querySelector("#guideView").innerHTML = `
     <section class="learning-intro"><h1>Graphs</h1>
