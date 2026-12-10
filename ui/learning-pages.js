@@ -24,6 +24,7 @@ export function mountLearningPages() {
       <div class="topic-grid">
         <div class="learn-card"><h3>Graphs</h3><p>Explore connections, find shortest routes and reason about dependencies.</p><a href="#graphs">Read the Graphs guide</a></div>
         <div class="learn-card"><h3>Math Concepts</h3><p>See when modular division works and trace the winning moves in a subtraction game.</p><a href="#math">Explore Math Concepts</a></div>
+        <div class="learn-card"><h3>Dynamic Programming</h3><p>Step through Factorial and compare three ways to compute Fibonacci.</p><a href="#dp">Explore Dynamic Programming</a></div>
         <div class="learn-card"><h3>Playground</h3><p>Run C++, Java, or Python in your browser. Load a starter or open a local source file.</p><a href="#playground">Open the Playground</a></div>
       </div>
     </section>
@@ -31,7 +32,7 @@ export function mountLearningPages() {
       <div class="topic-grid">
         <article class="learn-card"><h3>Trees</h3><p>Root a tree, trace its traversals, and see how information moves between parents and children.</p></article>
         <article class="learn-card"><h3>Sequences &amp; Lists</h3><p>Explore arrays, strings, linked lists, stacks, queues, deques, and priority queues.</p></article>
-        <article class="learn-card"><h3>Dynamic Programming</h3><p>Trace recursive calls, see where memoization saves work, and learn how to fill a DP table.</p></article>
+        <article class="learn-card"><h3>More Dynamic Programming lessons</h3><p>Count grid paths, investigate the order of updates in knapsack, and compare coin change problems.</p></article>
       </div>
     </section>
     <section class="learning-section"><h2>From trace to contest</h2><p>Predict the next step. Inspect the stack, queue or distances when your prediction differs. Then open a linked contest problem and adapt the editable starter to its input and output.</p></section>`;

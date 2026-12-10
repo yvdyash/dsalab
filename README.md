@@ -1,6 +1,6 @@
 # DSA Lab
 
-DSA Lab is a static learning workspace for data structures, algorithms, and competitive programming. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
+DSA Lab is a static learning workspace for data structures, algorithms, and competitive programming. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming starts with interactive Factorial and Fibonacci lessons. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
 
 ## Architecture
 

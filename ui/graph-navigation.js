@@ -2,6 +2,7 @@ export const graphRoutes = {
   home: "#home",
   about: "#about",
   math: "#math",
+  dp: "#dp",
   graphs: "#graphs",
   visualizer: "#graphs/visualizer",
   playground: "#playground",
@@ -12,6 +13,7 @@ const labels = {
   home: "DSA Lab",
   about: "About DSA Lab",
   math: "Math Concepts",
+  dp: "Dynamic Programming",
   graphs: "Graphs",
   visualizer: "Graph Visualizer",
   playground: "Playground",
@@ -19,7 +21,7 @@ const labels = {
 
 export function parseRoute(hash) {
   const [topic, child, leaf, sample] = hash.slice(1).split("/");
-  if (topic === "math") return ["math", child];
+  if (topic === "math" || topic === "dp") return [topic, child];
   if (topic === "graphwork") return ["visualizer", child];
   if (topic === "playground") return [topic, child];
   if (topic === "about") return [topic];
@@ -74,14 +76,15 @@ export function updateGraphNavigation(page, fromGraphs, topic, returnHash) {
     else link.removeAttribute("aria-current");
   }
   for (const link of document.querySelectorAll(
-    "#mathDrawerTopics [data-tool]",
+    "#mathDrawerTopics [data-tool], #dpDrawerTopics a",
   )) {
-    if (link.dataset.tool === topic?.id)
+    if (topic && link.hash === graphRoutes[page] + "/" + topic.id)
       link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   if (inGraphs) document.querySelector("#graphsMenu").open = true;
   if (page === "math") document.querySelector("#mathMenu").open = true;
+  if (page === "dp") document.querySelector("#dpMenu").open = true;
   breadcrumb.hidden = page === "home";
   subnav.hidden = !inGraphs;
   if (page === "home") return;
@@ -90,7 +93,7 @@ export function updateGraphNavigation(page, fromGraphs, topic, returnHash) {
   if (inGraphs) path.push("graphs");
   if (page === "visualizer" || (fromGraphs && page === "playground"))
     path.push("visualizer");
-  if (["playground", "about", "math"].includes(page)) path.push(page);
+  if (["playground", "about", "math", "dp"].includes(page)) path.push(page);
   breadcrumb.innerHTML = path
     .map((key) => {
       const href =
@@ -110,7 +113,7 @@ export function updateGraphNavigation(page, fromGraphs, topic, returnHash) {
   if (topic)
     breadcrumb.insertAdjacentHTML(
       "beforeend",
-      `<span aria-hidden="true">/</span><a href="#math/${topic.id}" aria-current="page">${topic.title}</a>`,
+      `<span aria-hidden="true">/</span><a href="${graphRoutes[page]}/${topic.id}" aria-current="page">${topic.title}</a>`,
     );
   for (const link of subnav.querySelectorAll("a")) {
     if (link.dataset.page === page) link.setAttribute("aria-current", "page");

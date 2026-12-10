@@ -1,6 +1,6 @@
 import { icon } from "./icons.js";
-export function player(host, onFrame) {
-  host.innerHTML = `<div class="legend"><span>Unvisited</span><span>Active</span><span>Finished</span></div><div class="controls"><button class="primary toggle"></button><button aria-label="Previous step">${icon("prev")}</button><button aria-label="Next step">${icon("next")}</button><button aria-label="Restart">${icon("restart")}</button><input class="progress" type="range" min="0" value="0" aria-label="Playback step"><small></small><select aria-label="Playback speed"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div>`;
+export function player(host, onFrame, { showLegend = true } = {}) {
+  host.innerHTML = `${showLegend ? '<div class="legend"><span>Unvisited</span><span>Active</span><span>Finished</span></div>' : ""}<div class="controls"><button class="primary toggle"></button><button aria-label="Previous step">${icon("prev")}</button><button aria-label="Next step">${icon("next")}</button><button aria-label="Restart">${icon("restart")}</button><input class="progress" type="range" min="0" value="0" aria-label="Playback step"><small></small><select aria-label="Playback speed"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div>`;
   const [toggle, prev, next, restart] = host.querySelectorAll("button"),
     range = host.querySelector("input"),
     speed = host.querySelector("select");

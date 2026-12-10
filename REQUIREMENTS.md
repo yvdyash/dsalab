@@ -182,7 +182,7 @@ Run both traces locally on an isolated copy of the preset. Let the learner predi
 
 ## 11. Proposed Dynamic Programming section
 
-This section is a proposal for review. The first release would teach learners to define a subproblem in words, spot repeated work, and derive an evaluation order. The same worked example should carry from the explanation to the visualizer and code. Every lesson should explain why the recurrence is correct, what each state means, and where its time and space costs come from.
+Factorial and Fibonacci form the first interactive preview. Grid paths and the contest lessons below are proposed. The lessons teach learners to define a subproblem in words, spot repeated work, and derive an evaluation order. The same worked example should carry from the explanation to the visualizer and code. Every lesson should explain why the recurrence is correct, what each state means, and where its time and space costs come from.
 
 ### Lesson progression
 
@@ -210,18 +210,48 @@ Explain the counters before showing the speedup. For naive Fibonacci, the number
 
 Teach why a memo entry of zero still means **computed**. Mark unseen cells explicitly. Include one-cell, one-row, blocked-start, blocked-destination, and disconnected grids. On the full 5×5 grid, use the table to verify 70 routes and optionally check the result by choosing four down moves among eight moves. In the contest version, the grid has walls and the answer is modulo `10⁹ + 7`. This is a natural link back to the modular arithmetic lesson. [AtCoder Grid 1](https://atcoder.jp/contests/dp/tasks/dp_h)
 
-### Contest progression and editorials
+### Visual editorial format
 
-1. **Minimum-cost grid path.** Keep the dependency structure and change the meaning from a count to a minimum cost. Show why unreachable states use infinity and how parent decisions reconstruct a path.
-2. **Frog jumps.** Start with jumps of length 1 or 2 at a cost based on height difference. Derive a one-dimensional minimum-cost DP. Extend the jump limit to expose the cost per state. [AtCoder Frog 1](https://atcoder.jp/contests/dp/tasks/dp_a)
-3. **0/1 knapsack.** Add capacity as a second state dimension. Show why the take and skip branches refer to the previous item row. After establishing the table, teach why a compressed capacity loop runs backward. [AtCoder Knapsack 1](https://atcoder.jp/contests/dp/tasks/dp_d)
-4. **Longest common subsequence.** Use two prefix lengths as the state. Compare match and mismatch transitions, then reconstruct one subsequence from the table. Keep this after the learner can read a two-dimensional dependency diagram. [AtCoder LCS](https://atcoder.jp/contests/dp/tasks/dp_f)
+Each editorial opens with a contest-style prompt, a concrete input, and a small state to predict. Place the explanation alongside the visualizer. Interactive prompts such as **Why can I read this cell?** and **Show the first wrong update** jump to a specific event and highlight the exact values used.
 
-Each editorial should start with the full task and a worked sample, then derive the state from the question, explain why every transition covers all choices, show an evaluation order, calculate complexity as states times work per state, and work through one incorrect recurrence or initialization. Supply small practice prompts and expected answers. Add matching C++17, Java 17, and Python 3 examples once the lesson's reference trace and input contract are stable.
+Use the same example throughout. Derive the state in words, write the base cases and transitions, explain why the transition covers every choice, and step through the update order. Finish by reconstructing a solution when relevant and counting states, work per state, and auxiliary space. After the worked run, let learners change one rule and predict which part of the recurrence must change. Include a practice problem and runnable C++17, Java 17, and Python 3 examples for each full lesson.
+
+### Knapsack · Follow each table read
+
+Start with capacity 5 and three items with (weight, value) pairs (2, 3), (3, 4), and (4, 5). Ask whether taking the most valuable item is optimal. Taking the first two items gives value 7. Define `best[i][c]` as the maximum value using the first `i` items with capacity at most `c`.
+
+- **Show the two choices.** Clicking a table cell highlights the skip value `best[i−1][c]` and the take value `value[i] + best[i−1][c−weight[i]]` when the item fits. The take branch reads the previous item row because using the current item consumes it. Trace backward through the full table to highlight the items selected.
+- **Compress two rows into one.** Display the full table beside the compressed array. Label each cell with the item row that last wrote it. Run the same item update with both capacity scan directions. The learner can see which version of each predecessor the code reads.
+- **Find the first double use.** With a single item of weight 2 and value 3, and capacity 4, the correct 0/1 answer is 3. A left-to-right scan updates capacity 2 to 3, then reads that new value at capacity 4 and produces 6. Pause on that read and highlight the two uses of the same item. Scan right to left to recover the previous-row value. Then switch the problem to unlimited copies and show why left to right becomes valid.
+- **Explain the cost.** Both versions take O(nW) time. The full table takes O(nW) space and the compressed array takes O(W). Use the full table for the initial reconstruction lesson. [AtCoder Knapsack 1](https://atcoder.jp/contests/dp/tasks/dp_d)
+
+### Coin change · Change the question on the same input
+
+Keep denominations `[1, 3, 4]` and target `6` across three modes. Let learners tap a transition to see the exact coin sequence or multiset it represents. Show explicit outcomes at amount zero and for unreachable amounts.
+
+| Mode | Result | What the visualizer reveals |
+|---|---|---|
+| Fewest coins | 2 | A largest-first choice gives `4 + 1 + 1`. The DP tries possible last coins and finds `3 + 3`. Step through `minCoins[s] = min(1 + minCoins[s−coin])`. Start with zero coins for amount zero and infinity for unreachable amounts. |
+| Count ordered sequences | 9 | Iterate amounts on the outside and group each contribution by its last coin. For example, `4 + 1 + 1`, `1 + 4 + 1`, and `1 + 1 + 4` contribute separately. |
+| Count unordered combinations | 4 | Iterate denominations on the outside and amounts upward. Each pass permits a new denomination, so all three arrangements of `4 + 1 + 1` represent one combination. Switch loop order to see where the additional ordered sequences enter the count. |
+
+In both counting modes, `ways[0] = 1` represents the empty choice. Show how a recurrence can look identical in one-dimensional code while the loop order changes what each cell means. Derive the unordered version from a two-dimensional state that tracks the allowed denominations before compressing it. Compare unreachable target 3 with coins `[2, 4]` and check that both counting modes return zero, while the minimization mode reports unreachable. [CSES Minimizing Coins](https://cses.fi/problemset/task/1634/), [CSES Coin Combinations I](https://cses.fi/problemset/task/1635/), [CSES Coin Combinations II](https://cses.fi/problemset/task/1636/)
+
+### Further contest lessons
+
+| Problem | Concept | Visual editorial prompt |
+|---|---|---|
+| Frog jumps | One-dimensional minimum cost | Compare the two allowed predecessors. Change the maximum jump distance and watch the number of choices per state grow. [AtCoder Frog 1](https://atcoder.jp/contests/dp/tasks/dp_a) |
+| Minimum-cost grid path | Change the objective while keeping the grid dependencies | Change a cell cost and trace when the best predecessor changes. Reconstruct the winning path from the recorded decisions. |
+| Subset Sum and Equal Partition | Boolean reachability and reduction | Mark amounts reachable after each new item, then trace the exact subset that reaches half the total. Connect the one-use rule to knapsack. |
+| Longest Increasing Subsequence | Define a state by its ending index | Click an index to reveal earlier values it can extend. Reconstruct a subsequence, then compare with the faster tails method after the basic DP is understood. |
+| Longest Common Subsequence | Work with two prefixes and reconstruct a result | Step through a matching pair, a mismatch, and a tie. Trace separate table paths to see how multiple correct answers can have the same length. [AtCoder LCS](https://atcoder.jp/contests/dp/tasks/dp_f) |
+| Edit Distance | Minimize the cost of a sequence of edits | Highlight which predecessor represents insertion, deletion, or replacement, then replay an optimal edit script. |
+| Weighted Interval Scheduling | Find a compatible predecessor | Select an interval on a timeline to highlight the latest compatible finish and compare taking the interval with skipping it. |
 
 ### Browser implementation and verification
 
 - Store lesson descriptions, default inputs, and runnable examples separately from the calculation modules. Generate deterministic call, return, memo read/write, and table update events in plain JavaScript. Render the tree and table from these events. Reuse playback controls where their semantics fit.
 - Start with Fibonacci `n=8`, allow at most `n=12` in the full naive tree, and cap the naive grid view to at most 5×5. Allow up to 12×12 in optimized grid views. Label these as visualization limits and use exact integer results within the proposed bounds. Count larger naive runs by recurrence only if a later lesson adds a count-only mode.
 - Test that all three methods agree on outputs, memoized states are computed at most once, and table reads only touch completed dependencies. Check Fibonacci call and hit counts, the 5×5 result, obstacle cases, invalid input, playback reset, and keyboard operation at phone and desktop widths.
-- Deliver factorial and Fibonacci first with the shared comparison interaction. Add grid paths once the call-tree and cache views read clearly. Add the contest progression after the core lessons and regression tests are stable.
+- Deliver factorial and Fibonacci first with the shared comparison interaction. Add grid paths once the call-tree and cache views read clearly. Add Knapsack and Coin Change next. Reuse their table inspection and counterexample controls for the further contest lessons.
