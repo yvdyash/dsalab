@@ -20,7 +20,7 @@ const labels = {
 };
 
 export function parseRoute(hash) {
-  const [topic, child, leaf, sample] = hash.slice(1).split("/");
+  const [topic, child, leaf, sample] = hash.slice(1).split("?")[0].split("/");
   if (topic === "math" || topic === "dp") return [topic, child];
   if (topic === "graphwork") return ["visualizer", child];
   if (topic === "playground") return [topic, child];

@@ -24,7 +24,7 @@ export function mountLearningPages() {
       <div class="topic-grid">
         <div class="learn-card"><h3>Graphs</h3><p>Explore connections, find shortest routes and reason about dependencies.</p><a href="#graphs">Read the Graphs guide</a></div>
         <div class="learn-card"><h3>Math Concepts</h3><p>See when modular division works and trace the winning moves in a subtraction game.</p><a href="#math">Explore Math Concepts</a></div>
-        <div class="learn-card"><h3>Dynamic Programming</h3><p>Step through Factorial and compare three ways to compute Fibonacci.</p><a href="#dp">Explore Dynamic Programming</a></div>
+        <div class="learn-card"><h3>Dynamic Programming</h3><p>Trace Fibonacci and Factorial, then count stair routes and find the cheapest frog jumps.</p><a href="#dp">Explore Dynamic Programming</a></div>
         <div class="learn-card"><h3>Playground</h3><p>Run C++, Java, or Python in your browser. Load a starter or open a local source file.</p><a href="#playground">Open the Playground</a></div>
       </div>
     </section>

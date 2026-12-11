@@ -64,9 +64,9 @@ export function mountDpOverview(host, lessons) {
     </div>
 
     <section class="learning-section dp-guide-examples" aria-labelledby="dp-examples">
-      <h2 id="dp-examples">Try the visualizers</h2>
+      <h2 id="dp-examples">Deep dive with visualizers</h2>
       <div class="topic-grid">
-        ${["fibonacci", "factorial"]
+        ${["fibonacci", "factorial", "stairs", "frog-1"]
           .map(
             (id) => `
           <article class="learn-card">

@@ -1,6 +1,6 @@
-import { mountDpOverview } from "./overview.js";
-import { lessons } from "./lessons.js";
-import { mountLesson } from "./view.js";
+import { mountDpOverview } from "./overview.js?v=3";
+import { lessons } from "./lessons.js?v=2";
+import { mountLesson } from "./view.js?v=2";
 
 const lessonLinks = Object.entries(lessons)
   .map(([id, { title }]) => `<a href="#dp/${id}">${title}</a>`)
@@ -33,7 +33,7 @@ export function mountDp(host) {
       if (lesson && !mounted.has(id)) {
         const region = document.createElement("section");
         host.append(region);
-        mounted.set(id, { region, ...mountLesson(region, lesson) });
+        mounted.set(id, { region, ...mountLesson(region, id, lesson) });
       }
       for (const [key, { region }] of mounted)
         region.hidden = !lesson || key !== id;

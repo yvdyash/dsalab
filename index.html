@@ -11,10 +11,10 @@
     <link rel="stylesheet" href="./styles/math.css?v=9" />
     <link rel="stylesheet" href="./styles/base.css" />
     <link rel="stylesheet" href="./styles/workspace.css?v=2" />
-    <link rel="stylesheet" href="./styles/playground.css?v=2" />
+    <link rel="stylesheet" href="./styles/playground.css?v=4" />
     <link rel="stylesheet" href="./styles/responsive.css?v=2" />
     <link rel="stylesheet" href="./styles/learning.css?v=5" />
-    <link rel="stylesheet" href="./styles/dp.css?v=2" />
+    <link rel="stylesheet" href="./styles/dp.css?v=3" />
   </head>
   <body>
     <header class="top">
@@ -265,10 +265,26 @@
     <dialog id="replay" aria-labelledby="replayTitle">
       <div class="dialog-bar">
         <h2 id="replayTitle">Execution replay</h2>
-        <button data-close="replay">Back to code</button>
+        <div class="row">
+          <button id="cancelReplayRun" type="button" hidden>Cancel run</button>
+          <button data-close="replay">Back to code</button>
+        </div>
       </div>
+      <p
+        id="replayElapsed"
+        class="pg-status replay-content"
+        aria-hidden="true"
+        hidden
+      ></p>
       <div id="replayBody"></div>
+      <div
+        id="replayCompileProgress"
+        class="pg-compile-progress"
+        role="progressbar"
+        aria-label="Java compilation"
+        hidden
+      ></div>
     </dialog>
-    <script type="module" src="./app.js?v=21"></script>
+    <script type="module" src="./app.js?v=25"></script>
   </body>
 </html>

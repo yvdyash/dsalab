@@ -16,9 +16,17 @@ export function execution(ui, replay) {
     controller = job;
     ui.busy(true);
     ui.tracing = visualize;
-    if (visualize) replay.open();
+    if (visualize) {
+      replay.pending(true);
+      replay.open();
+    }
     ui.out.textContent = ui.err.textContent = "";
-    let data, record, timeout;
+    let data, record, timeout, compileTimer;
+    function updateElapsed(text = "") {
+      ui.elapsed.textContent = text;
+      ui.compileProgress.hidden = !text;
+      if (visualize) replay.elapsed(text);
+    }
     function deadline(ms) {
       clearTimeout(timeout);
       timeout = setTimeout(() => job.abort(Error("Run timed out.")), ms);
@@ -34,7 +42,23 @@ export function execution(ui, replay) {
         stdin,
         job.signal,
         (message) => {
-          status(message);
+          const compilingJava = message === "Compiling Java";
+          status(
+            compilingJava
+              ? "Compiling Java. This can take 10 seconds or more."
+              : message,
+          );
+          clearInterval(compileTimer);
+          updateElapsed();
+          if (compilingJava) {
+            const started = performance.now();
+            const tick = () =>
+              updateElapsed(
+                `${Math.floor((performance.now() - started) / 1000)}s elapsed`,
+              );
+            tick();
+            compileTimer = setInterval(tick, 1000);
+          }
           if (/^running\b/i.test(message)) deadline(15000);
         },
         (text) => {
@@ -58,10 +82,13 @@ export function execution(ui, replay) {
       ui.err.textContent += message || "Execution failed.";
       status("Stopped");
     } finally {
+      clearInterval(compileTimer);
+      updateElapsed();
       clearTimeout(timeout);
       record?.finish();
       ui.out.textContent = record?.output ?? "";
       if (visualize) {
+        replay.pending(false);
         last = {
           ...data,
           algorithm: context.algo,

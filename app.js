@@ -3,14 +3,14 @@ import {
   mountSiteMenu,
   parseRoute,
   updateGraphNavigation,
-} from "./ui/graph-navigation.js?v=9";
+} from "./ui/graph-navigation.js?v=10";
 import { fillIcons } from "./ui/icons.js";
 import { visualizer } from "./ui/visualizer.js?v=3";
-import { playground } from "./playground/index.js?v=5";
+import { playground } from "./playground/index.js?v=8";
 import { warmAfterPaint } from "./runtime/index.js?v=2";
-import { mountLearningPages } from "./ui/learning-pages.js?v=10";
+import { mountLearningPages } from "./ui/learning-pages.js?v=11";
 
-import { mountDp } from "./dp/index.js?v=2";
+import { mountDp } from "./dp/index.js?v=4";
 import { mathWorkbench } from "./math/index.js?v=11";
 
 const el = (id) => document.getElementById(id);
@@ -54,7 +54,12 @@ function route() {
       homePreview.play();
   }
   if (page === "playground" && hash !== previousHash)
-    editor.show(fromGraphs, example, graphReturnHash);
+    editor.show(
+      fromGraphs,
+      example,
+      graphReturnHash,
+      new URLSearchParams(hash.split("?")[1]),
+    );
   if (page === "visualizer") {
     const returning =
       previousHash === graphRoutes.graphPlayground && hash === graphReturnHash;

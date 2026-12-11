@@ -1,3 +1,5 @@
+import { jumpLessons } from "./jump-lessons.js";
+
 export const approaches = {
   recursive: "Recursion",
   memo: "Memoization",
@@ -78,4 +80,5 @@ export const lessons = {
       ],
     ],
   },
+  ...jumpLessons,
 };

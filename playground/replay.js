@@ -4,6 +4,14 @@ import { player } from "../ui/player.js";
 export function replayDialog() {
   const dialog = document.querySelector("#replay"),
     body = document.querySelector("#replayBody");
+  const timer = document.querySelector("#replayElapsed");
+  const progress = document.querySelector("#replayCompileProgress");
+  const cancel = document.querySelector("#cancelReplayRun");
+  function elapsed(text = "") {
+    timer.hidden = !text;
+    progress.hidden = !text;
+    timer.textContent = text;
+  }
   let playback;
   dialog.onclose = () => playback?.pause();
   function open() {
@@ -55,5 +63,13 @@ export function replayDialog() {
         (run.output.trim() || "(empty)");
     };
   }
-  return { open, status, show };
+  return {
+    open,
+    status,
+    show,
+    elapsed,
+    pending(value) {
+      cancel.hidden = !value;
+    },
+  };
 }

@@ -182,7 +182,7 @@ Run both traces locally on an isolated copy of the preset. Let the learner predi
 
 ## 11. Proposed Dynamic Programming section
 
-Factorial and Fibonacci form the first interactive preview. Grid paths and the contest lessons below are proposed. The lessons teach learners to define a subproblem in words, spot repeated work, and derive an evaluation order. The same worked example should carry from the explanation to the visualizer and code. Every lesson should explain why the recurrence is correct, what each state means, and where its time and space costs come from.
+Factorial and Fibonacci form the first interactive preview. Climbing Stairs and Frog 1 extend it with counting and minimum-cost jumps. Grid paths and the other contest lessons remain planned. The lessons teach learners to define a subproblem in words, spot repeated work, and derive an evaluation order. The same worked example should carry from the explanation to the visualizer and code. Every lesson should explain why the recurrence is correct, what each state means, and where its time and space costs come from.
 
 ### Lesson progression
 

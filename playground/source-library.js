@@ -1,3 +1,5 @@
+import { dpLanguages } from "../dp/examples.js";
+import { lessons } from "../dp/lessons.js?v=2";
 import { mathExamples, mathFilename } from "./math-examples.js?v=2";
 import { catalog } from "../algorithms/index.js";
 import { parseGraph } from "../graph/input.js";
@@ -47,7 +49,17 @@ export function showLibrary(dialog, language, choose) {
     "Math Concepts · Modular Arithmetic",
     mathFilename(language),
   ]);
-  for (const [id, name, category, file] of [...graphEntries, ...mathEntries]) {
+  const dpEntries = Object.entries(lessons).map(([id, { title }]) => [
+    "dp-" + id,
+    title,
+    "Dynamic Programming",
+    dpLanguages[language].filename,
+  ]);
+  for (const [id, name, category, file] of [
+    ...graphEntries,
+    ...mathEntries,
+    ...dpEntries,
+  ]) {
     if (!groups.has(category)) {
       const section = document.createElement("section");
       const title = document.createElement("h3");

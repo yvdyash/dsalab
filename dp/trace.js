@@ -1,6 +1,15 @@
 // Events represent decisions independently of their layout or playback speed.
-export function dpTrace(lesson, method, n) {
-  const label = (state) => lesson.label + "(" + state + ")";
+export function dpTrace(lesson, method, input) {
+  const n = lesson.target?.(input) ?? input;
+  const label =
+    lesson.stateLabel ?? ((state) => lesson.label + "(" + state + ")");
+  function evaluate(state, dependencies, values) {
+    return (
+      lesson.evaluate?.(state, dependencies, values, input) ?? {
+        value: lesson.combine(state, values),
+      }
+    );
+  }
   const events = [
     { kind: "ready", text: "Press Play or take one step to start." },
   ];
@@ -13,17 +22,19 @@ export function dpTrace(lesson, method, n) {
     const values = [];
     for (let state = 0; state <= n; state++) {
       const dependencies = lesson.dependencies(state);
-      const value = lesson.combine(
+      const decision = evaluate(
         state,
+        dependencies,
         dependencies.map((index) => values[index]),
       );
+      const { value } = decision;
       values.push(value);
       emit(
         "write",
         dependencies.length
           ? `Read ${dependencies.map((index) => label(index)).join(" and ")}. Set ${label(state)} to ${value}.`
           : `Start with the base case ${label(state)} = ${value}.`,
-        { state, value, dependencies },
+        { state, dependencies, ...decision },
       );
     }
     emit("done", `${label(n)} = ${values[n]}.`, { state: n, value: values[n] });
@@ -50,17 +61,19 @@ export function dpTrace(lesson, method, n) {
     }
 
     const dependencies = lesson.dependencies(state);
-    const value = lesson.combine(
+    const decision = evaluate(
       state,
+      dependencies,
       dependencies.map((index) => visit(index, id)),
     );
+    const { value } = decision;
     if (method === "memo") {
       cache.set(state, value);
       emit("write", `Save ${label(state)} = ${value} in the cache.`, {
         id,
         state,
-        value,
         dependencies,
+        ...decision,
       });
     }
     emit(
@@ -68,7 +81,7 @@ export function dpTrace(lesson, method, n) {
       dependencies.length
         ? `The child ${dependencies.length === 1 ? "call has" : "calls have"} returned. ${label(state)} returns ${value}.`
         : `Base case reached. ${label(state)} returns ${value}.`,
-      { id, state, value },
+      { id, state, ...decision },
     );
     return value;
   }
@@ -83,6 +96,7 @@ export function traceState(events, step) {
   const seen = new Map();
   const calls = new Map();
   const table = new Map();
+  const decisions = new Map();
   let entries = 0;
   let hits = 0;
   for (const event of events.slice(0, step + 1)) {
@@ -99,6 +113,7 @@ export function traceState(events, step) {
       calls.set(id, event);
     }
     if (kind === "write") table.set(state, value);
+    if (event.choices) decisions.set(state, event);
   }
-  return { stack, seen, calls, table, entries, hits };
+  return { stack, seen, calls, table, decisions, entries, hits };
 }

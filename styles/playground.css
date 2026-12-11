@@ -108,3 +108,43 @@
   font-weight: 400;
   overflow-wrap: anywhere;
 }
+
+#replay .dialog-bar {
+  flex-wrap: wrap;
+}
+
+.pg-compile-progress {
+  flex: 1 0 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+#replayCompileProgress {
+  margin: 0 14px 14px;
+}
+.pg-compile-progress::before {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: pg-compiling 1.4s ease-in-out infinite alternate;
+  content: "";
+}
+@keyframes pg-compiling {
+  to {
+    transform: translateX(185%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-compile-progress::before {
+    width: 100%;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--accent) 0 5px,
+      var(--line) 5px 10px
+    );
+    animation: none;
+  }
+}
