@@ -122,7 +122,13 @@ test("Climbing Stairs shows all three routes and their last jumps", async ({
   const jumps = page.getByRole("region", { name: "Jump decisions" });
   await expect(jumps).toContainText("Stair 2 → 3 (1 step) 2 routes");
   await expect(jumps).toContainText("Stair 1 → 3 (2 steps) 1 route");
-  await expect(jumps).toContainText("1 + 1 + 1 · 2 + 1 · 1 + 2");
+  const routes = page.getByRole("region", { name: "Stair route animation" });
+  await expect(routes).toContainText("3 ways to reach stair 3.");
+  for (const name of ["Climb 1 + 1 + 1", "Climb 2 + 1", "Climb 1 + 2"]) {
+    await expect(
+      routes.getByRole("button", { name, exact: true }),
+    ).toBeVisible();
+  }
 });
 
 test("Frog 1 validates edits and sends the applied heights and selected code to Playground", async ({
@@ -173,4 +179,65 @@ test("Frog 1 validates edits and sends the applied heights and selected code to 
   await expect(page.locator("#stdout")).toHaveText("15", { timeout: 30_000 });
   await page.getByRole("link", { name: "Back to Frog 1" }).click();
   await expect(jumps).toContainText("Cheapest route 1 → 3 → 4");
+});
+
+test("Climbing Stairs animates routes independently of the DP timeline", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#dp/stairs");
+  const step = page.getByRole("slider", { name: "Playback step" });
+  await expect(step).toHaveValue("0");
+  await page.getByRole("button", { name: "Climb 2 + 1" }).click();
+  const actor = page.locator(".dp-motion-actor");
+  expect(await actor.evaluate((node) => node.getAnimations().length)).toBe(1);
+  await expect(page.locator(".dp-motion-status")).toHaveText(
+    /Jumps of 2 \+ 1.*Landings: 2 → 3/,
+  );
+  await expect
+    .poll(() => actor.evaluate((node) => node.style.left))
+    .toBe("87.5%");
+  expect(await actor.evaluate((node) => node.getAnimations().length)).toBe(0);
+  await expect(step).toHaveValue("0");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Play routes" }).click();
+  await expect(page.locator(".dp-motion-status")).toContainText(
+    "Route 3 of 3.",
+  );
+  await expect(step).toHaveValue("0");
+  await page.getByRole("button", { name: "Tabulation" }).click();
+  await expect(page.locator(".dp-motion-status")).toContainText(
+    "Route 3 of 3.",
+  );
+  await page.getByLabel("Number of stairs").fill("12");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(
+    page.getByRole("region", { name: "Stair route animation" }),
+  ).toContainText(
+    "233 ways to reach stair 12. The animation shows the first 8 routes.",
+  );
+});
+
+test("Frog replay uses stone heights and respects the motion preference", async ({
+  page,
+}) => {
+  await page.goto("/#dp/frog-1");
+  const stops = page.locator(".dp-motion-stop");
+  const first = await stops.nth(0).boundingBox();
+  const tallest = await stops.nth(2).boundingBox();
+  expect(tallest.y).toBeLessThan(first.y);
+  await page.getByRole("button", { name: "Jump to result" }).click();
+  await page.getByRole("button", { name: "Replay cheapest route" }).click();
+  await expect(page.locator(".dp-motion-status")).toContainText("1 → 2 → 4");
+  const actor = page.locator(".dp-motion-actor");
+  expect(await actor.evaluate((node) => node.getAnimations().length)).toBe(0);
+  expect(await actor.evaluate((node) => node.style.left)).toBe("87.5%");
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByRole("button", { name: "Replay cheapest route" }).click();
+  expect(await actor.evaluate((node) => node.getAnimations().length)).toBe(1);
+  await expect
+    .poll(() => actor.evaluate((node) => node.style.left))
+    .toBe("87.5%");
 });

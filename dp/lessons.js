@@ -1,4 +1,4 @@
-import { jumpLessons } from "./jump-lessons.js";
+import { jumpLessons } from "./jump-lessons.js?v=2";
 
 export const approaches = {
   recursive: "Recursion",

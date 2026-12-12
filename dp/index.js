@@ -1,6 +1,6 @@
 import { mountDpOverview } from "./overview.js?v=3";
-import { lessons } from "./lessons.js?v=2";
-import { mountLesson } from "./view.js?v=2";
+import { lessons } from "./lessons.js?v=3";
+import { mountLesson } from "./view.js?v=4";
 
 const lessonLinks = Object.entries(lessons)
   .map(([id, { title }]) => `<a href="#dp/${id}">${title}</a>`)
