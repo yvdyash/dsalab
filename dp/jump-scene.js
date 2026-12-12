@@ -73,7 +73,7 @@ export function mountJumpScene(host, kind) {
     follow(index);
   }
 
-  function animate(segments, description, duration, finish) {
+  function animate(segments, description, duration, { finish, landing }) {
     stop();
     status.textContent = description;
     if (!segments.length) {
@@ -108,6 +108,7 @@ export function mountJumpScene(host, kind) {
       animation.onfinish = () => {
         if (motion !== animation) return;
         position(destination);
+        if (landing) status.textContent = landing(step);
         motion = undefined;
         if (step + 1 < segments.length) hop(step + 1);
         else finish?.();
@@ -122,12 +123,12 @@ export function mountJumpScene(host, kind) {
       stop();
       if (positions) position(currentState);
     },
-    play(route, description, finish) {
+    play(route, description, callbacks = {}) {
       animate(
         route.slice(1).map((end, index) => [route[index], end]),
         description,
         frog ? 560 : 460,
-        finish,
+        callbacks,
       );
     },
     show({ input, target, state, path, choices, decisions, description = "" }) {

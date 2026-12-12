@@ -10,7 +10,7 @@ import { playground } from "./playground/index.js?v=8";
 import { warmAfterPaint } from "./runtime/index.js?v=2";
 import { mountLearningPages } from "./ui/learning-pages.js?v=11";
 
-import { mountDp } from "./dp/index.js?v=6";
+import { mountDp } from "./dp/index.js?v=7";
 import { mathWorkbench } from "./math/index.js?v=11";
 
 const el = (id) => document.getElementById(id);

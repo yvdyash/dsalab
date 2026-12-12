@@ -192,3 +192,40 @@
 .dp-jump .dp-jump-intro {
   margin: 0 0 8px;
 }
+
+.dp-stage-table:has(.dp-jump-table) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.dp-table-explanation {
+  line-height: 1.5;
+  color: var(--muted);
+}
+.dp-caption-table {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.dp-jump-table-writing .dependency {
+  animation: dp-cell-read 260ms ease-out;
+}
+.dp-jump-table-writing .current {
+  animation: dp-cell-read 260ms 160ms ease-out both;
+}
+@keyframes dp-cell-read {
+  from {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-jump-table-writing :is(.dependency, .current) {
+    animation: none;
+  }
+}

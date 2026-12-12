@@ -227,9 +227,17 @@ test("Frog replay uses stone heights and respects the motion preference", async 
   const first = await stops.nth(0).boundingBox();
   const tallest = await stops.nth(2).boundingBox();
   expect(tallest.y).toBeLessThan(first.y);
-  await page.getByRole("button", { name: "Jump to result" }).click();
-  await page.getByRole("button", { name: "Replay cheapest route" }).click();
+  const timeline = page.getByRole("slider", { name: "Playback step" });
+  const routes = page.getByRole("region", { name: "Frog route animation" });
+  await expect(routes).toContainText(
+    "3 routes across the pond. Minimum total cost is 30.",
+  );
+  await routes.getByRole("button", { name: "Replay cheapest route" }).click();
+  await expect(timeline).toHaveValue("0");
   await expect(page.locator(".dp-motion-status")).toContainText("1 → 2 → 4");
+  await expect(page.locator(".dp-motion-status")).toContainText(
+    "Total cost 30",
+  );
   const actor = page.locator(".dp-motion-actor");
   expect(await actor.evaluate((node) => node.getAnimations().length)).toBe(0);
   expect(await actor.evaluate((node) => node.style.left)).toBe("87.5%");
@@ -237,7 +245,41 @@ test("Frog replay uses stone heights and respects the motion preference", async 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.getByRole("button", { name: "Replay cheapest route" }).click();
   expect(await actor.evaluate((node) => node.getAnimations().length)).toBe(1);
+  await expect(page.locator(".dp-motion-status")).toContainText(
+    "Running cost 20",
+  );
   await expect
     .poll(() => actor.evaluate((node) => node.style.left))
     .toBe("87.5%");
+  await expect(timeline).toHaveValue("0");
 });
+
+for (const scenario of [
+  {
+    lesson: "stairs",
+    dependencies: ["ways(1)", "ways(2)"],
+    explanation:
+      "To reach stair 3, extend 2 ways from stair 2 and 1 way from stair 1. That gives 3 ways in total.",
+  },
+  {
+    lesson: "frog-1",
+    dependencies: ["cost(2)", "cost(3)"],
+    explanation:
+      "To reach stone 4, from stone 3, pay 30 + 20 = 50 or from stone 2, pay 20 + 10 = 30. Keep the minimum, 30, via stone 2.",
+  },
+]) {
+  test(`${scenario.lesson} explains which previous entries feed the next DP value`, async ({
+    page,
+  }) => {
+    await page.goto(`/#dp/${scenario.lesson}`);
+    await page.getByRole("button", { name: "Tabulation" }).click();
+    await page.getByRole("button", { name: "Jump to result" }).click();
+    await page.getByRole("button", { name: "Previous step" }).click();
+    await expect(page.locator(".dp-jump-table .dependency span")).toHaveText(
+      scenario.dependencies,
+    );
+    await expect(page.locator(".dp-table-explanation")).toHaveText(
+      scenario.explanation,
+    );
+  });
+}

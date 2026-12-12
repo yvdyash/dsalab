@@ -3,8 +3,8 @@ import { player } from "../ui/player.js?v=2";
 import { approaches } from "./lessons.js";
 import { dpTrace, traceState } from "./trace.js";
 import { parseHeights } from "./jump-lessons.js";
-import { mountJumpTrack } from "./jump-view.js?v=3";
-import { mountStairRoutes } from "./stair-routes.js";
+import { jumpTableExplanation, mountJumpTrack } from "./jump-view.js?v=4";
+import { mountRoutes } from "./jump-routes.js";
 import { callTree } from "./call-tree.js";
 
 export function mountLesson(host, id, lesson) {
@@ -30,7 +30,7 @@ export function mountLesson(host, id, lesson) {
       ${heights ? '<p class="dp-input-error" role="alert"></p>' : ""}
       <p class="dp-method-note"></p>
       <code class="dp-recurrence">${lesson.recurrence}</code>
-      ${lesson.jump === "stairs" ? '<section class="dp-jump dp-stair-routes" aria-label="Stair route animation"></section>' : ""}
+      ${lesson.jump ? `<section class="dp-jump dp-stair-routes" data-routes aria-label="${heights ? "Frog route animation" : "Stair route animation"}"></section>` : ""}
       ${lesson.jump ? '<section class="dp-jump" aria-label="Jump decisions"></section>' : ""}
       <div class="dp-main">
         <div class="dp-stage">
@@ -78,12 +78,11 @@ export function mountLesson(host, id, lesson) {
   const nextCall = get("[data-occurrence]");
   const treeHost = get("[data-tree]");
   const label = lesson.stateLabel ?? ((index) => `${lesson.label}(${index})`);
-  const routeHost = get(".dp-stair-routes");
-  const stairs = routeHost ? mountStairRoutes(routeHost) : null;
-  const jumps = lesson.jump
-    ? mountJumpTrack(get('[aria-label="Jump decisions"]'), lesson.jump, () =>
-        playback.pause(),
-      )
+  const routes = lesson.jump
+    ? mountRoutes(get("[data-routes]"), lesson.jump)
+    : null;
+  const paintJumps = lesson.jump
+    ? mountJumpTrack(get('[aria-label="Jump decisions"]'), lesson.jump)
     : null;
   const methodButtons = host.querySelectorAll("[data-method]");
   let currentInput = lesson.initial;
@@ -97,7 +96,7 @@ export function mountLesson(host, id, lesson) {
       trace.events,
       step,
     );
-    jumps?.paint(currentInput, n, event, decisions);
+    paintJumps?.(n, event, decisions);
     const isTable = method === "table";
     const isMemo = method === "memo";
     const selected = selector.value === "" ? null : Number(selector.value);
@@ -106,7 +105,13 @@ export function mountLesson(host, id, lesson) {
       isTable || selected === null
         ? ""
         : ` ${label(selected)} called ${count} ${count === 1 ? "time" : "times"} so far.`;
-    get(".dp-caption").textContent = event.text + highlight;
+    const caption =
+      isTable && lesson.jump
+        ? jumpTableExplanation(lesson.jump, event)
+        : event.text + highlight;
+    const status = get(".dp-caption");
+    status.textContent = caption;
+    status.classList.toggle("dp-caption-table", isTable && !!lesson.jump);
     const stats = isTable
       ? [["Entries filled", table.size]]
       : [
@@ -126,7 +131,7 @@ export function mountLesson(host, id, lesson) {
     }
     if (isTable || isMemo) {
       const tableHost = get(isTable ? "[data-stage-table]" : "[data-memo]");
-      tableHost.innerHTML = Array.from({ length: n + 1 }, (_, index) => {
+      const cells = Array.from({ length: n + 1 }, (_, index) => {
         const status =
           index === event.state
             ? "current"
@@ -135,13 +140,20 @@ export function mountLesson(host, id, lesson) {
               : "";
         return `<div class="dp-cell ${status}"><span>${label(index)}</span><strong>${table.get(index) ?? "—"}</strong></div>`;
       }).join("");
+      if (isTable && lesson.jump) {
+        tableHost.innerHTML = `
+          <div class="dp-table dp-jump-table${event.kind === "write" ? " dp-jump-table-writing" : ""}">${cells}</div>
+          <p class="dp-table-explanation">${caption}</p>`;
+      } else {
+        tableHost.innerHTML = cells;
+      }
     }
   }
 
   const playback = player(get("[data-player]"), paint, { showLegend: false });
   function reset() {
     n = lesson.target?.(currentInput) ?? currentInput;
-    stairs?.update(n);
+    routes?.update(currentInput);
     trace = dpTrace(lesson, method, currentInput);
     const isTable = method === "table";
     const previous = selector.value;
@@ -202,16 +214,14 @@ export function mountLesson(host, id, lesson) {
   const codeDialog = mountCodeDialog(host, id, lesson, () => currentInput);
   get("[data-code]").onclick = () => {
     playback.pause();
-    jumps?.stop();
-    stairs?.stop();
+    routes?.stop();
     codeDialog.open();
   };
   reset();
   return {
     pause() {
       playback.pause();
-      jumps?.stop();
-      stairs?.stop();
+      routes?.stop();
       codeDialog.close();
     },
     refresh: playback.pause,
